@@ -3,7 +3,7 @@ title: "Cuando la IA revive el pasado: ¿Avance tecnológico o dilema emocional?
 slug: "necromancia-digital"
 description: "El dilema emocional formado por la implementación de la IA en interacciones humanas, nublando los límites de la realidad y potencialmente congelando el crecimiento emocional."
 pubDate: "Feb 01 2025"
-heroImage: "/Blog/FamiliarAI.jpg"
+heroImage: "/Blog/FamiliarAI.png"
 tags: ["IA", "Emociones"]
 translationUrl: "/blog/digital-necromancy"
 ---
