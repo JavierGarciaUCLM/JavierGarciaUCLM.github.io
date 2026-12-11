@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../components/LanguageToggle.astro";
+---
+
+<BaseLayout
+  title="ATLAS, a data agent on road accidents in Gipuzkoa"
+  description="ATLAS is a data agent that answers questions about road accidents in Gipuzkoa. In the top 3 of 60 teams at the Gipuzkoa AI Hackathon 2026 and presented at the City Science Summit."
+  image="/atlas.png"
+  sideBarActiveItemID="projects"
+  lang="en"
+  translationUrl="/projects/es/atlas/"
+>
+  <LanguageToggle lang="en" translationUrl="/projects/es/atlas" />
+  <div class="w-full max-w-4xl px-6 py-8 mx-auto">
+    <h1 class="text-4xl font-bold mb-2">ATLAS</h1>
+    <p class="text-gray-500 text-md mb-4">Accident Trends and Location Analysis System · Built with the GIE Labs team</p>
+
+    <div class="text-lg leading-relaxed space-y-4">
+      <section class="px-5 py-4 bg-base-100 rounded-lg shadow-md border border-base-400">
+        <p class="font-bold">Presented at the City Science Summit</p>
+        <p>
+          ATLAS was presented on November 5, 2026 at the <strong>Tools Workshop of the City Science Summit</strong>,
+          in Tabakalera (Donostia), after finishing in the <strong>Top 3 of 60 teams</strong> in the Urban Challenge
+          of the Gipuzkoa AI Hackathon 2026.
+        </p>
+      </section>
+
+      <p>
+        <strong>ATLAS</strong> is a data agent you can ask questions about road accidents in Gipuzkoa, and it
+        answers with public data. We built it in the <strong>GIE Labs</strong> team, from the
+        Faculty of Engineering of Gipuzkoa (UPV/EHU), for the Urban Challenge of the
+        <strong>Gipuzkoa AI Hackathon 2026</strong>, where the challenge was exactly that, an agent able to answer
+        questions about an urban problem of the territory. The starting idea was to compare how well covered each
+        of the 88 municipalities is in an emergency, something too big for a hackathon, so we brought it down to
+        three questions that could actually be defended with data: where accidents concentrate, how much the risk
+        increases when it rains and which areas are furthest from a hospital. What follows is how it is built and
+        why we made each decision.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Data: five sources, all traceable</h2>
+      <p>
+        The first decision was to use only public sources and to make every figure traceable back to its origin.
+        The base is
+        <a href="https://api.euskadi.eus/udalmap" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">Udalmap</a>,
+        with <strong>222 municipal indicators</strong> for the 88 municipalities and series from 2001 to 2025
+        (ageing, disposable income, residential places for the elderly, day centres, social services
+        spending...). On top of that go the <strong>traffic incidents of the Basque Country</strong> for 2023 and
+        2024, which had to be cleaned because everything ends up in there, and after removing whatever was not an
+        accident they came down to <strong>1,974 accidents</strong>. Rain comes from <strong>Euskalmet</strong>, two
+        years of daily records across 17 stations, and the base map uses the official municipal boundaries from
+        <a href="https://b5m.gipuzkoa.eus" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">b5m.gipuzkoa.eus</a>.
+      </p>
+      <p>
+        Just counting accidents always points at the roads with the most cars, so we used the
+        <strong>average daily traffic (ADT)</strong> from the Provincial Council of Gipuzkoa to compute
+        <strong>accidents per million vehicle-km</strong>. For the distance to a hospital we computed the
+        <strong>driving time with OSRM</strong> to the five Osakidetza emergency hospitals and to Asunción Klinika,
+        which is the emergency reference for Tolosaldea, plus a reference time to Hospital Donostia as the
+        tertiary-level centre.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Architecture: an agent with seven tools</h2>
+      <p>
+        The agent is written in <strong>Python</strong> with <strong>LangChain</strong>
+        (<code>create_agent</code>) and split into two files, <code>main.py</code> with the prompt, the model and
+        the configuration, and <code>tools.py</code> with the tools. The model decides which tool to use and the
+        answer comes from what that tool returns:
+      </p>
+      <ul class="list-disc pl-6 space-y-1">
+        <li><code>consultar_udalmap</code>: live data from the Udalmap API.</li>
+        <li><code>cruzar_accidentes_udalmap</code> and <code>cruzar_indicadores_udalmap</code>: crosses between accidents and municipal indicators.</li>
+        <li><code>comparar_lluvia_accidentes</code>: the effect of rain on accidents.</li>
+        <li><code>mapa_puntos_calientes</code>: interactive hot spot map.</li>
+        <li><code>priorizar_tramos</code>: ranking of road sections combining several criteria.</li>
+        <li><code>ejecutar_codigo</code>: analysis with <strong>pandas</strong> in an isolated environment, for the questions that do not fit any of the above.</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold mt-6">Rain: monthly adjustment and bootstrap</h2>
+      <p>
+        We wanted to know how much accidents increase when it rains. Comparing rainy days directly against dry
+        ones mixes the effect of rain with the effect of the calendar, because it does not rain the same every
+        month and people do not drive the same every month. That is why the tool <strong>adjusts by month</strong>
+        and returns the result with <strong>bootstrap confidence intervals</strong>.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">The map and the prioritisation of road sections</h2>
+      <p>
+        The hot spot map is <strong>Leaflet</strong>, with filters by road, cause, year and rain, and it can be
+        coloured by number of accidents, by traffic or by risk rate. The prioritisation of sections combines four
+        unweighted criteria: accidents, accidents on rainy days, time to the hospital and rate by traffic. One
+        example of what comes out is the <strong>N-I at km 445 (Aduna)</strong>, with 45 accidents and a 14.5
+        minute drive to Hospital Donostia.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Safeguards</h2>
+      <p>
+        ATLAS has two limits set on purpose. It does not make <strong>operational recommendations</strong> from
+        descriptive data, it can say where there are more accidents but not which way someone should go. It also
+        <strong>does not make up ambulance response times</strong>, because the data we have are driving times to a
+        hospital. We validated it with a battery of test questions covering the main analysis, the limits of the
+        agent and the edge cases.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Result: Top 3 and the City Science Summit</h2>
+      <p>
+        ATLAS finished in the <strong>Top 3 of 60 teams</strong> in the Urban Challenge and a month later we
+        presented it in English at the Tools Workshop of the <strong>City Science Summit</strong>, with a demo of
+        the chat. Most of our time went into the data and not into the agent, cleaning the incidents, crossing
+        them with the traffic of each road and deciding which questions it should not answer.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

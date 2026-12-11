@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../../components/LanguageToggle.astro";
+---
+
+<BaseLayout
+  title="ATLAS, un agente de datos sobre los accidentes de tráfico en Gipuzkoa"
+  description="ATLAS es un agente de datos que responde preguntas sobre los accidentes de tráfico de Gipuzkoa. Entre los 3 primeros de 60 equipos en el Gipuzkoa AI Hackathon 2026 y presentado en el City Science Summit."
+  image="/atlas.png"
+  sideBarActiveItemID="projects"
+  lang="es"
+  translationUrl="/projects/atlas/"
+>
+  <LanguageToggle lang="es" translationUrl="/projects/atlas" />
+  <div class="w-full max-w-4xl px-6 py-8 mx-auto">
+    <!-- Título y subtítulo -->
+    <h1 class="text-4xl font-bold mb-2">ATLAS</h1>
+    <p class="text-gray-500 text-md mb-4">Accident Trends and Location Analysis System · Desarrollado con el equipo GIE Labs</p>
+
+    <div class="text-lg leading-relaxed space-y-4">
+      <!-- Destacado: mismo recuadro que los botones y las secciones del resto de la web -->
+      <section class="px-5 py-4 bg-base-100 rounded-lg shadow-md border border-base-400">
+        <p class="font-bold">Presentado en el City Science Summit</p>
+        <p>
+          ATLAS se presentó el 5 de noviembre de 2026 en el <strong>Tools Workshop del City Science Summit</strong>,
+          en Tabakalera (Donostia), después de quedar en el <strong>Top 3 de 60 equipos</strong> en el Urban Challenge
+          del Gipuzkoa AI Hackathon 2026.
+        </p>
+      </section>
+
+      <!-- Qué es el proyecto -->
+      <p>
+        <strong>ATLAS</strong> es un agente de datos al que se le pueden hacer preguntas sobre los accidentes de
+        tráfico de Gipuzkoa y que responde con datos públicos. Lo construimos en el equipo
+        <strong>GIE Labs</strong>, de la Escuela de Ingeniería de Gipuzkoa (UPV/EHU), para el Urban Challenge del
+        <strong>Gipuzkoa AI Hackathon 2026</strong>, donde el reto era justo ese, un agente que respondiera
+        preguntas sobre un problema urbano del territorio. La idea de partida era comparar cómo de cubierto está
+        cada uno de los 88 municipios ante una emergencia, algo demasiado grande para un hackathon, así que la
+        bajamos a tres preguntas que sí se podían defender con datos: dónde se concentran los accidentes, cuánto
+        aumenta el riesgo cuando llueve y qué zonas quedan más lejos de un hospital. Lo que sigue es cómo está
+        construido y por qué tomamos cada decisión.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Datos: cinco fuentes, todas trazables</h2>
+      <p>
+        La primera decisión fue usar solo fuentes públicas y que cada cifra se pudiera seguir hasta su origen. La
+        base es
+        <a href="https://api.euskadi.eus/udalmap" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">Udalmap</a>,
+        con <strong>222 indicadores municipales</strong> de los 88 municipios y series de 2001 a 2025
+        (envejecimiento, renta disponible, plazas residenciales para mayores, centros de día, gasto en servicios
+        sociales...). Encima van las <strong>incidencias de tráfico de Euskadi</strong> de 2023 y 2024, que hubo que
+        limpiar porque ahí entra de todo, y después de quitar lo que no eran accidentes se quedaron en
+        <strong>1.974 accidentes</strong>. La lluvia sale de <strong>Euskalmet</strong>, dos años de registro diario
+        en 17 estaciones, y el mapa base usa los límites municipales oficiales de
+        <a href="https://b5m.gipuzkoa.eus" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">b5m.gipuzkoa.eus</a>.
+      </p>
+      <p>
+        Contar accidentes sin más señala siempre a las carreteras con más coches, así que usamos la
+        <strong>intensidad media diaria de tráfico (IMD)</strong> de la Diputación Foral de Gipuzkoa para calcular
+        <strong>accidentes por millón de vehículos-km</strong>. Para la distancia al hospital calculamos el
+        <strong>tiempo de conducción con OSRM</strong> hasta los cinco hospitales de urgencias de Osakidetza y la
+        Asunción Klinika, que es la referencia de urgencias de Tolosaldea, más un tiempo de referencia al Hospital
+        Donostia como centro de tercer nivel.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Arquitectura: un agente con siete herramientas</h2>
+      <p>
+        El agente está hecho en <strong>Python</strong> con <strong>LangChain</strong>
+        (<code>create_agent</code>) y separado en dos ficheros, <code>main.py</code> con el prompt, el modelo y la
+        configuración, y <code>tools.py</code> con las herramientas. El modelo decide qué herramienta usar y la
+        respuesta sale de lo que esa herramienta devuelve:
+      </p>
+      <ul class="list-disc pl-6 space-y-1">
+        <li><code>consultar_udalmap</code>: datos en vivo de la API de Udalmap.</li>
+        <li><code>cruzar_accidentes_udalmap</code> y <code>cruzar_indicadores_udalmap</code>: cruces entre los accidentes y los indicadores municipales.</li>
+        <li><code>comparar_lluvia_accidentes</code>: el efecto de la lluvia sobre los accidentes.</li>
+        <li><code>mapa_puntos_calientes</code>: mapa interactivo de puntos calientes.</li>
+        <li><code>priorizar_tramos</code>: ranking de tramos combinando varios criterios.</li>
+        <li><code>ejecutar_codigo</code>: análisis con <strong>pandas</strong> en un entorno aislado, para las preguntas que no encajan en ninguna de las anteriores.</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold mt-6">La lluvia: ajuste por mes y bootstrap</h2>
+      <p>
+        Queríamos saber cuánto aumentan los accidentes cuando llueve. Comparar directamente los días de lluvia con
+        los secos mezcla el efecto de la lluvia con el del calendario, porque ni llueve igual todos los meses ni se
+        conduce igual todos los meses. Por eso la herramienta <strong>ajusta por mes</strong> y devuelve el
+        resultado con <strong>intervalos de confianza por bootstrap</strong>.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">El mapa y la priorización de tramos</h2>
+      <p>
+        El mapa de puntos calientes es <strong>Leaflet</strong>, con filtros por vía, causa, año y lluvia, y se
+        puede colorear por número de accidentes, por tráfico o por tasa de riesgo. La priorización de tramos
+        combina cuatro criterios sin ponderar: accidentes, accidentes en días de lluvia, tiempo al hospital y tasa
+        por tráfico. Un ejemplo de lo que sale es la <strong>N-I en el km 445 (Aduna)</strong>, con 45 accidentes
+        y a 14,5 minutos en coche del Hospital Donostia.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Salvaguardas</h2>
+      <p>
+        ATLAS tiene dos límites puestos a propósito. No hace <strong>recomendaciones operativas</strong> a partir de
+        datos descriptivos, puede decir dónde hay más accidentes pero no por dónde debería ir alguien. Tampoco
+        <strong>se inventa tiempos de respuesta de ambulancias</strong>, porque los datos que tenemos son tiempos de
+        conducción hasta un hospital. Lo validamos con una batería de preguntas de prueba que cubría el análisis
+        principal, los límites del agente y los casos raros.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Resultado: Top 3 y City Science Summit</h2>
+      <p>
+        ATLAS quedó en el <strong>Top 3 de 60 equipos</strong> del Urban Challenge y un mes después lo presentamos
+        en inglés en el Tools Workshop del <strong>City Science Summit</strong>, con una demo del chat. Casi todo
+        el tiempo se nos fue en los datos y no en el agente, en limpiar las incidencias, cruzarlas con el tráfico
+        de cada carretera y decidir qué preguntas no debía responder.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
