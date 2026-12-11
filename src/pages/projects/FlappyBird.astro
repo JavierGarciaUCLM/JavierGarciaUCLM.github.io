@@ -1,8 +1,17 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../components/LanguageToggle.astro";
 ---
 
-<BaseLayout title="Flappy Bird" sideBarActiveItemID="projects">
+<BaseLayout
+  title="Flappy Bird"
+  description="Flappy Bird, one of the first programming projects I worked on, in 2019, developed in Processing and adapted to p5.js to be played in the browser."
+  image="/FlappyBird.png"
+  sideBarActiveItemID="projects"
+  lang="en"
+  translationUrl="/projects/es/FlappyBird/"
+>
+  <LanguageToggle lang="en" translationUrl="/projects/es/FlappyBird" />
   <div class="w-full max-w-4xl px-6 py-8 mx-auto">
     <h1 class="text-4xl font-bold mb-2">Flappy Bird Game</h1>
 
@@ -10,6 +19,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <p>
         <strong>Flappy Bird</strong> is a simple yet addictive game where players control a bird trying to fly through obstacles without hitting them.
         This game has been one of the most popular games for years.
+        It was one of my first programming projects, in 2019.
       </p>
 
       <p>

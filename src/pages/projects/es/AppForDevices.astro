@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../../components/LanguageToggle.astro";
+---
+  
+<BaseLayout
+  title="AppForDevices: un sistema completo"
+  description="AppForDevices es una plataforma para gestionar la compra, el alquiler, la reparación y la reseña de dispositivos electrónicos, construida con C# (.NET), Blazor y Azure DevOps."
+  image="/AppForDevices.png"
+  sideBarActiveItemID="projects"
+  lang="es"
+  translationUrl="/projects/AppForDevices/"
+>
+  <LanguageToggle lang="es" translationUrl="/projects/AppForDevices" />
+  <div class="w-full max-w-4xl px-6 py-8 mx-auto">
+    <h1 class="text-4xl font-bold mb-2">AppForDevices</h1>
+    <p class="text-gray-500 text-md mb-4">Desarrollado en colaboración con Agustín Prieto, Carmen Noblejas y Lucian Andrei</p>
+
+    <div class="text-lg leading-relaxed space-y-4">
+      <p>
+        <strong>App For Devices</strong> es una plataforma moderna y escalable diseñada para gestionar dispositivos electrónicos mediante procesos eficientes de compra, alquiler, reparación y reseña de dispositivos. El sistema está adaptado tanto para usuarios individuales como para empresas, ofreciendo una solución centralizada que agiliza la gestión de dispositivos.
+      </p>
+      <p>
+        Esta plataforma ha sido desarrollada y desplegada en colaboración con 
+        <a href="https://github.com/Lux-source" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">
+          <strong>Lucian Andrei</strong>
+        </a>,
+        <strong>Carmen Noblejas</strong> y
+        <a href="https://github.com/Agustin-dotcom" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">
+          <strong>Agustín Prieto</strong>
+        </a>
+        cuya experiencia y dedicación fueron esenciales para crear un sistema robusto y fácil de usar.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Desarrollo de la API del backend</h2>
+      <p>
+        El núcleo del proyecto está construido alrededor de una <strong>API RESTful</strong> desarrollada en <strong>C# (.NET)</strong> y desplegada usando <strong>Azure DevOps</strong>. La API gestiona operaciones críticas como compras de dispositivos, alquileres, solicitudes de reparación y reseñas. La API asegura la validación de datos y una funcionalidad de backend robusta mediante controladores REST bien estructurados.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Frontend interactivo</h2>
+      <p>
+        El frontend está construido usando <strong>Blazor (Razor Pages)</strong>, proporcionando una interfaz moderna, intuitiva y responsive. Los usuarios pueden navegar por los dispositivos, completar compras o alquileres y dejar reseñas. El frontend se comunica sin problemas con el backend a través de <strong>Data Transfer Objects (DTOs)</strong> bien definidos, asegurando la consistencia e integridad de los datos.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Pruebas automatizadas</h2>
+      <p>
+        El proyecto incluye pruebas automatizadas robustas integradas en los <strong>pipelines de Azure DevOps</strong>. 
+        Las pruebas cubren la verificación de la API, la validación de la interfaz de usuario usando <strong>Selenium WebDriver</strong> y pruebas unitarias completas del backend con <strong>XUnit</strong>. Este enfoque asegura la fiabilidad del sistema y minimiza los errores críticos.
+        <a href="/docs/TestPlan.pdf" target="_blank"> <u>El Test Plan se puede encontrar aquí (enlace)</u></a>
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-6">Despliegue y escalabilidad</h2>
+      <p>
+        El proyecto está totalmente desplegado en <strong>Microsoft Azure</strong>, aprovechando sus capacidades en la nube para la escalabilidad y la monitorización continua. La integración con Azure DevOps permite actualizaciones sin interrupciones y una gestión eficiente del ciclo de vida del desarrollo de software.
+      </p>
+    </div>
+
+    <div class="flex justify-center my-6">
+      <video
+        autoplay
+        loop
+        muted
+        playsinline
+        class="w-full max-w-md rounded-lg shadow-md"
+        aria-label="Despliegue en Azure - cómo funciona la aplicación"
+      >
+        <source src="/SoftwareGIF.webm" type="video/webm" />
+        <source src="/SoftwareGIF.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="w-full max-w-4xl mx-auto mt-10">
+      <h2 class="text-2xl font-bold mb-4">Proyecto de Azure DevOps</h2>
+      <div class="p-6 border rounded-lg shadow-md bg-base-100 text-base-content space-y-2">
+        <h3 class="text-xl font-semibold">SEIIProject</h3>
+        <p>Proyecto de Ingeniería del Software II desarrollado por el equipo The Avengers en la UCLM.</p>
+        <p><strong>Organización:</strong> SE2425TheAvengers</p>
+        <p><strong>Stack:</strong> .NET (C#), Blazor, Azure DevOps, XUnit, Selenium</p>
+        <a
+          href="https://dev.azure.com/SE2425TheAvengers/SEIIProject"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-blue-600 underline hover:text-blue-800"
+        >
+          Ver en Azure DevOps
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

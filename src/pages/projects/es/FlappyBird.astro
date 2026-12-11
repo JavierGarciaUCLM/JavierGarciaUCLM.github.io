@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../../components/LanguageToggle.astro";
+---
+
+<BaseLayout
+  title="Flappy Bird"
+  description="Flappy Bird, uno de los primeros proyectos de programación en los que trabajé, en 2019, desarrollado en Processing y adaptado a p5.js para jugarse en el navegador."
+  image="/FlappyBird.png"
+  sideBarActiveItemID="projects"
+  lang="es"
+  translationUrl="/projects/FlappyBird/"
+>
+  <LanguageToggle lang="es" translationUrl="/projects/FlappyBird" />
+  <div class="w-full max-w-4xl px-6 py-8 mx-auto">
+    <h1 class="text-4xl font-bold mb-2">Juego Flappy Bird</h1>
+
+    <div class="text-lg leading-relaxed space-y-4">
+      <p>
+        <strong>Flappy Bird</strong> es un juego simple pero adictivo donde los jugadores controlan un pájaro que intenta volar entre obstáculos sin chocar con ellos. Este juego ha sido uno de los juegos más populares durante años.
+        Fue uno de mis primeros proyectos de programación, en 2019.
+      </p>
+
+      <p>
+        Las mecánicas del juego se basan en física básica con la velocidad y la aceleración controlando el movimiento del pájaro. Las tuberías se generan aleatoriamente con alturas variables. Se ha añadido un contador simple para conseguir la puntuación más alta.
+      </p>
+      <p>
+        El juego se desarrolló inicialmente usando <strong>Processing</strong>, un potente framework basado en sketches para la programación creativa, conocido por su facilidad de uso para prototipar aplicaciones visuales. Para desplegar el juego en la web, el proyecto se adaptó a <strong>p5.js</strong>, una librería de JavaScript basada en Processing, permitiendo la integración con HTML y tecnologías web. El renderizado del canvas se gestiona a través del framework p5.js, usando listeners de eventos de teclado y un bucle principal del juego para controlar las animaciones, la detección de colisiones y las interacciones del usuario.
+      </p>
+      <p>
+        Las funcionalidades adicionales, como las animaciones de sprites personalizadas, están implementadas usando métodos de p5.js como <code>loadImage()</code>, mejorando aún más la experiencia de juego. Las mejoras futuras podrían incluir implementar una tabla de clasificación usando un servicio de backend con <strong>APIs REST</strong> como las usadas en otros proyectos e introducir una generación procedural más compleja para aumentar la dificultad con el tiempo.
+      </p>
+    </div>
+
+    <div class="w-full flex justify-center my-10" style="margin-left: 200px;">
+      <div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js" integrity="sha512-w1Bktzax55ZbjW5Mqjz8+mKz4KqRjEUU35Dpq/ath29yskKqIGwNIHiFNp03m/OiJWDXvdQ1/g6aV+l4PeVO7Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="/Games/flappybirdGame.js" is:inline></script>
+      </div>
+    </div>
+    <p class="text-center text-gray-600 mt-2">Haz clic para saltar.</p>
+  </div>
+</BaseLayout>

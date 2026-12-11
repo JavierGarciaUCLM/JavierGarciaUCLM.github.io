@@ -1,9 +1,18 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../components/LanguageToggle.astro";
 import Cajita from "../../layouts/Cajita.astro";
 ---
 
-<BaseLayout title="Football Pong" sideBarActiveItemID="projects">
+<BaseLayout
+  title="Football Pong"
+  description="Pong coded in Python with Pygame and translated to p5.js to be played in the browser. My first implementation of simple videogame AI."
+  image="/Pong.png"
+  sideBarActiveItemID="projects"
+  lang="en"
+  translationUrl="/projects/es/FootballPong/"
+>
+  <LanguageToggle lang="en" translationUrl="/projects/es/FootballPong" />
   <div class="w-full max-w-4xl px-6 py-8 mx-auto">
     <h1 class="text-4xl font-bold mb-2">Pong Game</h1>
 

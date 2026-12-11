@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../../components/LanguageToggle.astro";
+import Cajita from "../../../layouts/Cajita.astro";
+---
+
+<BaseLayout
+  title="JobAlba, una nueva experiencia de búsqueda de empleo"
+  description="JobAlba es una plataforma intuitiva de búsqueda de empleo para Android, inspirada en las aplicaciones de citas y diseñada para conectar rápidamente a empresas y candidatos. Quinto puesto en la competición UCLM Emprende I."
+  image="/JobAlba.png"
+  sideBarActiveItemID="projects"
+  lang="es"
+  translationUrl="/projects/JobAlba/"
+>
+  <LanguageToggle lang="es" translationUrl="/projects/JobAlba" />
+  <div class="w-full max-w-4xl px-6 py-8 mx-auto">
+    <!-- Título y fecha -->
+    <h1 class="text-4xl font-bold mb-2">JobAlba</h1>
+    <p class="text-gray-500 text-md mb-4">Desarrollado en colaboración con Agustín Prieto</p>
+
+    <!-- Descripción del proyecto -->
+    <div class="text-lg leading-relaxed space-y-4">
+      <p>
+        <strong>JobAlba</strong> es una plataforma intuitiva de búsqueda de empleo diseñada para conectar rápidamente a empresas y candidatos. Inspirada en las aplicaciones de citas, asegura un proceso de emparejamiento rápido y efectivo a la vez que prioriza la accesibilidad y la facilidad de uso. La aplicación cuenta con una interfaz simple y adaptable con múltiples opciones de idioma y un Modo Oscuro para la comodidad visual, haciéndola accesible tanto para usuarios locales como internacionales.
+      </p>
+
+      <p>
+        Aplicación basada en Android desarrollada y desplegada en colaboración con
+        <a href="https://github.com/Agustin-dotcom" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">
+          <strong>Agustín Prieto</strong>
+        </a>. El prototipo inicial y la interfaz de usuario fueron meticulosamente diseñados en Figma, centrándose en la experiencia de usuario y la navegación intuitiva.
+      </p>
+      <p>
+        Para el frontend, se usó <strong>Kotlin</strong> para el desarrollo nativo en Android Studio, junto con el <strong>Android SDK</strong> para crear interfaces de usuario. 
+        El diseño de las pantallas se gestionó mediante <strong>layouts XML</strong>, asegurando una interfaz de usuario bien estructurada y responsive.
+      </p>
+      <p>
+        En el lado del backend, el desarrollo sigue en curso, pero ya incluye la implementación de <strong>Firebase Realtime Database</strong> para una solución de backend fácil de usar.
+        La funcionalidad de base de datos remota también se apoya en Firebase, manteniendo la consistencia con los <strong>servicios de Firebase</strong> previamente implementados. 
+        La aplicación está pensada para distribuirse a través de tiendas de aplicaciones como Google Play Store para un acceso fácil y un amplio alcance de usuarios.
+      </p>
+
+      <a href="https://www.youtube.com/watch?v=QslaCczt914" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">
+        <strong>Vídeo de presentación de JobAlba</strong>
+      </a>
+    </div>
+
+    <div class="w-full max-w-4xl mx-auto mt-10">
+      <h2 class="text-2xl font-bold mb-4">Repositorio del proyecto</h2>
+      <div id="github-repo" class="p-6 border rounded-lg shadow-md bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-200">
+        <p>Cargando datos del repositorio...</p>
+      </div>
+
+      <script>
+        async function fetchGitHubRepo() {
+          const response = await fetch('https://api.github.com/repos/JavierGarciaUCLM/Jobder');
+          const repoData = await response.json();
+
+          document.getElementById('github-repo').innerHTML = `
+            <h3 class="text-xl font-semibold">${repoData.full_name}</h3>
+            <p>${repoData.description || 'No hay descripción disponible.'}</p>
+            <p><strong>Última actualización:</strong> ${new Date(repoData.updated_at).toLocaleDateString()}</p>
+            <p><strong>Estrellas:</strong> ${repoData.stargazers_count} ⭐</p>
+            <a href="${repoData.html_url}" target="_blank" class="text-blue-600 underline hover:text-blue-800 dark:text-blue-400">Ver en GitHub</a>
+          `;
+        }
+        fetchGitHubRepo();
+      </script>
+    </div>
+  </div>
+</BaseLayout>

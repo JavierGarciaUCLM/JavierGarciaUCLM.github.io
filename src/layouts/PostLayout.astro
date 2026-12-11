@@ -65,7 +65,7 @@ import OptimizedImage from "../components/OptimizedImage.astro";
   </div>
   <div class="md:flex md:justify-center">
     <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
-      {heroImage && <OptimizedImage src={heroImage} alt={title} widths={[450, 900]} sizes="(min-width: 800px) 450px, 60vw" class="w-full mb-6 max-w-[60%] mx-auto" loading="eager" />}
+      {heroImage && <OptimizedImage src={heroImage} alt={title} widths={[450, 900]} sizes="(min-width: 800px) 450px, 60vw" class="img-ink w-full mb-6 max-w-[60%] mx-auto" loading="eager" />}
       <h1 class="title my-2 text-4xl font-bold">{title}</h1>
       {pubDate && <time datetime={dayjs(pubDate).format("YYYY-MM-DD")}>{displayDate}</time>}
       <br />

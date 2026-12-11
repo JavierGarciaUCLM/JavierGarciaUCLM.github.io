@@ -1,8 +1,17 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../components/LanguageToggle.astro";
 ---
   
-<BaseLayout title="AppForDevices: A Comprehensive System" sideBarActiveItemID="projects">
+<BaseLayout
+  title="AppForDevices: A Comprehensive System"
+  description="AppForDevices is a platform to manage the purchase, rental, repair and review of electronic devices, built with C# (.NET), Blazor and Azure DevOps."
+  image="/AppForDevices.png"
+  sideBarActiveItemID="projects"
+  lang="en"
+  translationUrl="/projects/es/AppForDevices/"
+>
+  <LanguageToggle lang="en" translationUrl="/projects/es/AppForDevices" />
   <div class="w-full max-w-4xl px-6 py-8 mx-auto">
     <h1 class="text-4xl font-bold mb-2">AppForDevices</h1>
     <p class="text-gray-500 text-md mb-4">Developed in collaboration with Agustín Prieto, Carmen Noblejas and Lucian Andrei</p>

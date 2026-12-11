@@ -1,9 +1,18 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../components/LanguageToggle.astro";
 import Cajita from "../../layouts/Cajita.astro";
 ---
 
-<BaseLayout title="JobAlba, A New Job Search Experience" sideBarActiveItemID="projects">
+<BaseLayout
+  title="JobAlba, A New Job Search Experience"
+  description="JobAlba is an intuitive job search platform for Android, inspired by dating apps and designed to quickly connect companies and candidates. Fifth place in the UCLM Emprende I competition."
+  image="/JobAlba.png"
+  sideBarActiveItemID="projects"
+  lang="en"
+  translationUrl="/projects/es/JobAlba/"
+>
+  <LanguageToggle lang="en" translationUrl="/projects/es/JobAlba" />
   <div class="w-full max-w-4xl px-6 py-8 mx-auto">
     <!-- Título y fecha -->
     <h1 class="text-4xl font-bold mb-2">JobAlba</h1>

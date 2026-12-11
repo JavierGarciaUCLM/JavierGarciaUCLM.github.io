@@ -1,8 +1,17 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../components/LanguageToggle.astro";
 ---
 
-<BaseLayout title="Calculadora de diseño lógico de red" sideBarActiveItemID="projects">
+<BaseLayout
+  title="Logical Network Design Calculator"
+  description="A tool to calculate and design subnets easily and intuitively, aimed at helping undergraduate Computer Science students with networking-related subjects."
+  image="/LogicalDesign.png"
+  sideBarActiveItemID="projects"
+  lang="en"
+  translationUrl="/projects/es/LogicalDesign/"
+>
+  <LanguageToggle lang="en" translationUrl="/projects/es/LogicalDesign" />
   <div class="w-full max-w-4xl px-6 py-8 mx-auto">
     <div class="hero-section mb-8">
       <h1 class="text-4xl font-bold mb-2">Logical Network Design Calculator</h1>
@@ -11,7 +20,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     <div class="text-lg leading-relaxed space-y-4 mb-8">
       <p>
-        This tool is a simple and intuitive way to calculate and design subnets, with the objectivo of
+        This tool is a simple and intuitive way to calculate and design subnets, with the objective of
         helping undergraduate Computer Science students with networking-related subjects.
       </p>
       <p>
@@ -32,7 +41,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           src="https://javiergarciauclm.github.io/LogicalNetworkDesign/"
           loading="lazy"
           allowfullscreen
-          title="Calculadora de diseño lógico de red">
+          title="Logical Network Design Calculator">
         </iframe>
       </div>
       <a href="https://javiergarciauclm.github.io/LogicalNetworkDesign/" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">

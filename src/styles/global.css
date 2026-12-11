@@ -58,3 +58,8 @@ canvas {
     80%  { clip: rect(0, 9999px, 9999px, 0);      transform: translate(1px, -2px);}
     100% { clip: rect(9999px, 9999px, 9999px, 0); transform: translate(0, 0);}
   }
+
+/* Ilustraciones en trazo negro: en el tema oscuro se invierten para que se vean en claro */
+[data-theme="dark"] .img-ink {
+    filter: invert(1);
+}

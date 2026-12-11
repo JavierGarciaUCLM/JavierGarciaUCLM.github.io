@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LanguageToggle from "../../components/LanguageToggle.astro";
 import { Image } from "astro:assets";
 import MoneyRequest from "../../assets/MinecraftBotImages/MoneyRequest.jpg";
 import DataBaseExample from "../../assets/MinecraftBotImages/DataBaseExample.jpg";
@@ -8,7 +9,15 @@ import MinecraftExample from "../../assets/MinecraftBotImages/MinecraftExample.j
 import DiscordExample from "../../assets/MinecraftBotImages/DiscordExample.jpg";
 ---
 
-<BaseLayout title="Minecraft Chatbot: Integration & Functionality" sideBarActiveItemID="projects">
+<BaseLayout
+  title="Minecraft Chatbot: Integration &amp; Functionality"
+  description="A constantly active chat bot that connects a Minecraft server with Discord, with real-time communication and an in-game economy stored in MongoDB."
+  image="/MinecraftBot.png"
+  sideBarActiveItemID="projects"
+  lang="en"
+  translationUrl="/projects/es/MinecraftBot/"
+>
+  <LanguageToggle lang="en" translationUrl="/projects/es/MinecraftBot" />
   <div class="w-full max-w-4xl px-6 py-8 mx-auto">
     <h1 class="text-4xl font-bold mb-4">Minecraft Chatbot</h1>
 
