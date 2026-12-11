@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en" data-theme="lofi"> <head><!-- Lee el tema de localStorage antes de renderizar la página Hecho para mantener estado light o dark mode--><script>
+  function applySavedTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'lofi';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    // Sincroniza el checkbox
+    const checkbox = document.getElementById('theme-toggle-checkbox');
+    if (checkbox) {
+      // Si tu icono "on" es la Luna => theme "dark"
+      checkbox.checked = (savedTheme === 'dark');
+    }
+  }
+
+  // Al cargar la página
+  applySavedTheme();
+
+  // Si usas astro:transitions, cada vez que cambias de ruta:
+  document.addEventListener('astro:after-swap', () => {
+    applySavedTheme();
+  });
+</script><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/iPhoneLogo.png"><meta name="generator" content="Astro v6.3.7"><!-- Canonical & Crawl --><link rel="canonical" href="https://javiergarciatercero.es/projects/atlas/"><link rel="alternate" hreflang="en" href="https://javiergarciatercero.es/projects/atlas/"><link rel="alternate" hreflang="es" href="https://javiergarciatercero.es/projects/es/atlas/"><link rel="alternate" hreflang="x-default" href="https://javiergarciatercero.es/projects/atlas/"><meta name="robots" content="index, follow"><meta name="theme-color" content="#f0f0f0"><!-- RSS autodiscovery --><link rel="alternate" type="application/rss+xml" title="Javier García · Blog (ES)" href="/rss.xml"><link rel="alternate" type="application/rss+xml" title="Javier García · Blog (EN)" href="/blog/en/rss.xml"><!-- Primary Meta Tags --><title>ATLAS, a data agent on road accidents in Gipuzkoa</title><meta name="title" content="ATLAS, a data agent on road accidents in Gipuzkoa"><meta name="description" content="ATLAS is a data agent that answers questions about road accidents in Gipuzkoa. In the top 3 of 60 teams at the Gipuzkoa AI Hackathon 2026 and presented at the City Science Summit."><meta name="author" content="Javier García Tercero"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:url" content="https://javiergarciatercero.es/projects/atlas/"><meta property="og:title" content="ATLAS, a data agent on road accidents in Gipuzkoa"><meta property="og:description" content="ATLAS is a data agent that answers questions about road accidents in Gipuzkoa. In the top 3 of 60 teams at the Gipuzkoa AI Hackathon 2026 and presented at the City Science Summit."><meta property="og:image" content="https://javiergarciatercero.es/_astro/atlas.CJCgEwM2_2hQRQ3.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:site_name" content="Javier García"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Jaleo_ab"><meta name="twitter:url" content="https://javiergarciatercero.es/projects/atlas/"><meta name="twitter:title" content="ATLAS, a data agent on road accidents in Gipuzkoa"><meta name="twitter:description" content="ATLAS is a data agent that answers questions about road accidents in Gipuzkoa. In the top 3 of 60 teams at the Gipuzkoa AI Hackathon 2026 and presented at the City Science Summit."><meta name="twitter:image" content="https://javiergarciatercero.es/_astro/atlas.CJCgEwM2_2hQRQ3.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Javier García Tercero","url":"https://javiergarciatercero.es/","image":"https://javiergarciatercero.es/_astro/profile.8E9MAsmo_2lhCpW.webp","jobTitle":"MuleSoft Developer & AI Researcher","email":"garter.javier@gmail.com","sameAs":["https://github.com/JavierGarciaUCLM","https://www.linkedin.com/in/javier-garcia-tercero","https://x.com/Jaleo_ab"],"description":"ATLAS is a data agent that answers questions about road accidents in Gipuzkoa. In the top 3 of 60 teams at the Gipuzkoa AI Hackathon 2026 and presented at the City Science Summit."}</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CAqDO0tx.js"></script><link rel="stylesheet" href="/_astro/BaseLayout.Bx-_rwwe.css"></head> <body> <div class="bg-base-100 drawer lg:drawer-open"> <input id="my-drawer" type="checkbox" class="drawer-toggle"> <div class="drawer-content bg-base-100"> <div class="sticky lg:hidden top-0 z-30 flex h-16 w-full justify-center bg-opacity-90 backdrop-blur transition-all duration-100 bg-base-100 text-base-content shadow-sm"> <div class="navbar"> <div class="navbar-start"> <label for="my-drawer" class="btn btn-square btn-ghost"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-5 h-5 stroke-current"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path> </svg> </label> </div> <div class="navbar-center"> <a class="btn btn-ghost normal-case text-xl" href="/">Javier García 💻</a> </div> <div class="navbar-end"></div> </div> </div> <div class="md:flex md:justify-center"> <main class="p-6 pt-10 lg:max-w-[900px] max-w-[100vw]">  <div class="relative"> <div class="absolute top-1 right-1 z-10"> <section class="inline-block px-3 py-2 bg-base-100 rounded-lg shadow-md border border-base-400 hover:shadow-lg transition-shadow"> <a href="/projects/es/atlas" class="flex items-center gap-2 text-sm cursor-pointer">  <img src="/language/SP.svg" alt="Bandera de España" class="w-5 h-5"> <span>Leer en español</span>  </a> </section> </div> </div> <div class="w-full max-w-4xl px-6 py-8 mx-auto"> <h1 class="text-4xl font-bold mb-2">ATLAS</h1> <p class="text-gray-500 text-md mb-4">Accident Trends and Location Analysis System · Built with the GIE Labs team</p> <div class="text-lg leading-relaxed space-y-4"> <section class="px-5 py-4 bg-base-100 rounded-lg shadow-md border border-base-400"> <p class="font-bold">Presented at the City Science Summit</p> <p>
+ATLAS was presented on November 5, 2026 at the <strong>Tools Workshop of the City Science Summit</strong>,
+          in Tabakalera (Donostia), after finishing in the <strong>Top 3 of 60 teams</strong> in the Urban Challenge
+          of the Gipuzkoa AI Hackathon 2026.
+</p> </section> <p> <strong>ATLAS</strong> is a data agent you can ask questions about road accidents in Gipuzkoa, and it
+        answers with public data. We built it in the <strong>GIE Labs</strong> team, from the
+        Faculty of Engineering of Gipuzkoa (UPV/EHU), for the Urban Challenge of the
+<strong>Gipuzkoa AI Hackathon 2026</strong>, where the challenge was exactly that, an agent able to answer
+        questions about an urban problem of the territory. The starting idea was to compare how well covered each
+        of the 88 municipalities is in an emergency, something too big for a hackathon, so we brought it down to
+        three questions that could actually be defended with data: where accidents concentrate, how much the risk
+        increases when it rains and which areas are furthest from a hospital. What follows is how it is built and
+        why we made each decision.
+</p> <h2 class="text-2xl font-semibold mt-6">Data: five sources, all traceable</h2> <p>
+The first decision was to use only public sources and to make every figure traceable back to its origin.
+        The base is
+<a href="https://api.euskadi.eus/udalmap" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">Udalmap</a>,
+        with <strong>222 municipal indicators</strong> for the 88 municipalities and series from 2001 to 2025
+        (ageing, disposable income, residential places for the elderly, day centres, social services
+        spending...). On top of that go the <strong>traffic incidents of the Basque Country</strong> for 2023 and
+        2024, which had to be cleaned because everything ends up in there, and after removing whatever was not an
+        accident they came down to <strong>1,974 accidents</strong>. Rain comes from <strong>Euskalmet</strong>, two
+        years of daily records across 17 stations, and the base map uses the official municipal boundaries from
+<a href="https://b5m.gipuzkoa.eus" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">b5m.gipuzkoa.eus</a>.
+</p> <p>
+Just counting accidents always points at the roads with the most cars, so we used the
+<strong>average daily traffic (ADT)</strong> from the Provincial Council of Gipuzkoa to compute
+<strong>accidents per million vehicle-km</strong>. For the distance to a hospital we computed the
+<strong>driving time with OSRM</strong> to the five Osakidetza emergency hospitals and to Asunción Klinika,
+        which is the emergency reference for Tolosaldea, plus a reference time to Hospital Donostia as the
+        tertiary-level centre.
+</p> <h2 class="text-2xl font-semibold mt-6">Architecture: an agent with seven tools</h2> <p>
+The agent is written in <strong>Python</strong> with <strong>LangChain</strong>
+(<code>create_agent</code>) and split into two files, <code>main.py</code> with the prompt, the model and
+        the configuration, and <code>tools.py</code> with the tools. The model decides which tool to use and the
+        answer comes from what that tool returns:
+</p> <ul class="list-disc pl-6 space-y-1"> <li><code>consultar_udalmap</code>: live data from the Udalmap API.</li> <li><code>cruzar_accidentes_udalmap</code> and <code>cruzar_indicadores_udalmap</code>: crosses between accidents and municipal indicators.</li> <li><code>comparar_lluvia_accidentes</code>: the effect of rain on accidents.</li> <li><code>mapa_puntos_calientes</code>: interactive hot spot map.</li> <li><code>priorizar_tramos</code>: ranking of road sections combining several criteria.</li> <li><code>ejecutar_codigo</code>: analysis with <strong>pandas</strong> in an isolated environment, for the questions that do not fit any of the above.</li> </ul> <h2 class="text-2xl font-semibold mt-6">Rain: monthly adjustment and bootstrap</h2> <p>
+We wanted to know how much accidents increase when it rains. Comparing rainy days directly against dry
+        ones mixes the effect of rain with the effect of the calendar, because it does not rain the same every
+        month and people do not drive the same every month. That is why the tool <strong>adjusts by month</strong>
+and returns the result with <strong>bootstrap confidence intervals</strong>.
+</p> <h2 class="text-2xl font-semibold mt-6">The map and the prioritisation of road sections</h2> <p>
+The hot spot map is <strong>Leaflet</strong>, with filters by road, cause, year and rain, and it can be
+        coloured by number of accidents, by traffic or by risk rate. The prioritisation of sections combines four
+        unweighted criteria: accidents, accidents on rainy days, time to the hospital and rate by traffic. One
+        example of what comes out is the <strong>N-I at km 445 (Aduna)</strong>, with 45 accidents and a 14.5
+        minute drive to Hospital Donostia.
+</p> <h2 class="text-2xl font-semibold mt-6">Safeguards</h2> <p>
+ATLAS has two limits set on purpose. It does not make <strong>operational recommendations</strong> from
+        descriptive data, it can say where there are more accidents but not which way someone should go. It also
+<strong>does not make up ambulance response times</strong>, because the data we have are driving times to a
+        hospital. We validated it with a battery of test questions covering the main analysis, the limits of the
+        agent and the edge cases.
+</p> <h2 class="text-2xl font-semibold mt-6">Result: Top 3 and the City Science Summit</h2> <p>
+ATLAS finished in the <strong>Top 3 of 60 teams</strong> in the Urban Challenge and a month later we
+        presented it in English at the Tools Workshop of the <strong>City Science Summit</strong>, with a demo of
+        the chat. Most of our time went into the data and not into the agent, cleaning the incidents, crossing
+        them with the traffic of each road and deciding which questions it should not answer.
+</p> </div> </div>  </main> </div> <footer class="footer footer-center block mb-5 pt-10"> <div class="pb-2">
+&copy; 2026 Javier García
+</div> <div class="inline opacity-75">
+Developed by <a href="https://github.com/JavierGarciaUCLM" target="_blank" class="font-bold">Javier García</a> </div> </footer> </div> <div class="drawer-side z-40"> <label for="my-drawer" class="drawer-overlay"></label> <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col"> <div class="w-fit mx-auto mt-5 mb-6"> <a href="/"> <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto"> <div class="w-[8.5rem]"> <img src="/_astro/profile.8E9MAsmo_1DwXJG.webp" alt="Profile image" loading="lazy" decoding="async" width="300" height="300" class="mask mask-circle"> </div> </div> </a> </div> <ul class="menu grow shrink menu-md overflow-y-auto"> <li><a class="py-3 text-base" id="home" href="/">Home</a></li> <li><a class="py-3 text-base" id="projects" href="/projects/">Projects</a></li> <li><a class="py-3 text-base" id="blog" href="/blog/">Blog</a></li> <li><a class="py-3 text-base" id="cv" href="/cv/">CV</a></li> <li> <a class="py-3 text-base" href="mailto:garter.javier@gmail.com" target="_blank" referrerpolicy="no-referrer-when-downgrade">
+Contact
+</a> </li> </ul> <script>(function(){const sideBarActiveItemID = "projects";
+const activeClass = "bg-base-300";
+
+  const activeItemElem = document.getElementById(sideBarActiveItemID);
+  activeItemElem && activeItemElem.classList.add(activeClass);
+})();</script> <!-- Ahora el botón se pintará en SideBarFooter.astro al lado de los iconos --> <div class="block sticky pointer-events-none bottom-10 bg-base-200 justify-center h-12 [mask-image:linear-gradient(transparent,#000000)]"></div> <div class="social-icons px-4 pb-5 pt-1 flex self-center justify-center sticky bottom-0 bg-base-200"> <a href="https://github.com/JavierGarciaUCLM" target="_blank" class="mx-3" aria-label="Github" title="Github"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: currentColor;"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12.026 2c-5.509 0-9.974 4.465-9.974 9.974 0 4.406 2.857 8.145 6.821 9.465.499.09.679-.217.679-.481 0-.237-.008-.865-.011-1.696-2.775.602-3.361-1.338-3.361-1.338-.452-1.152-1.107-1.459-1.107-1.459-.905-.619.069-.605.069-.605 1.002.07 1.527 1.028 1.527 1.028.89 1.524 2.336 1.084 2.902.829.091-.645.351-1.085.635-1.334-2.214-.251-4.542-1.107-4.542-4.93 0-1.087.389-1.979 1.024-2.675-.101-.253-.446-1.268.099-2.64 0 0 .837-.269 2.742 1.021a9.582 9.582 0 0 1 2.496-.336 9.554 9.554 0 0 1 2.496.336c1.906-1.291 2.742-1.021 2.742-1.021.545 1.372.203 2.387.099 2.64.64.696 1.024 1.587 1.024 2.675 0 3.833-2.33 4.675-4.552 4.922.355.308.675.916.675 1.846 0 1.334-.012 2.41-.012 2.737 0 .267.178.577.687.479C19.146 20.115 22 16.379 22 11.974 22 6.465 17.535 2 12.026 2z"></path> </svg> </a> <a href="https://x.com/Jaleo_ab" target="_blank" class="mx-3" aria-label="X" title="X"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: currentColor;"> <path d="M17.2 2H14.7L9.5 9.5L4.3 2H1.8L8.5 12L1 22H3.5L9.5 14L15.5 22H18L10.5 12L17.2 2Z"></path> </svg> </a> <a href="https://www.linkedin.com/in/javier-garcia-tercero" target="_blank" class="mx-3" aria-label="Linkedin" title="Linkedin"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: currentColor;"> <circle cx="4.983" cy="5.009" r="2.188"></circle> <path d="M9.237 8.855v12.139h3.769v-6.003c0-1.584.298-3.118 2.262-3.118 1.937 0 1.961 1.811 1.961 3.218v5.904H21v-6.657c0-3.27-.704-5.783-4.526-5.783-1.835 0-3.065 1.007-3.568 1.96h-.051v-1.66H9.237zm-6.142 0H6.87v12.139H3.095z"></path> </svg> </a> <div class="mx-3" title="Light-Dark mode"> <label class="swap swap-rotate"> <input id="theme-toggle-checkbox" type="checkbox" aria-label="Light-Dark mode" onclick="toggleTheme()"> <!-- Icono de Sol (cuando está en "swap-on") --> <svg class="swap-on fill-current w-6 h-6" viewBox="0 0 24 24"> <path d="M5.64 17.36A9 9 0 1118 5.64 9 9 0 015.64 17.36z"></path> </svg> <!-- Icono de Luna (cuando está en "swap-off") --> <svg class="swap-off fill-current w-6 h-6" viewBox="0 0 24 24"> <path d="M21.64 13A9 9 0 1111 3.36 7 7 0 0021.64 13z"></path> </svg> </label> </div> </div> <script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    // Si estaba dark, pasamos a lofi; si estaba lofi, pasamos a dark
+    const newTheme = currentTheme === 'dark' ? 'lofi' : 'dark';
+
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+
+    const checkbox = document.getElementById('theme-toggle-checkbox');
+    // Si el nuevo tema es dark => checked = true => se verá la luna
+    checkbox.checked = (newTheme === 'dark');
+  }
+</script> </aside> </div> </div> </body></html>
