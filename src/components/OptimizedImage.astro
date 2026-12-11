@@ -1,0 +1,41 @@
+---
+// Pinta una imagen optimizada si la ruta existe en src/assets/img;
+// si no (GIFs y demás archivos de public/), cae a un <img> normal.
+import { Image } from "astro:assets";
+import { resolveImage } from "../lib/images";
+
+export interface Props {
+  src: string;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  style?: string;
+  title?: string;
+  loading?: "lazy" | "eager";
+}
+
+const { src, alt, widths, sizes, class: className, style, title, loading = "lazy" } = Astro.props;
+const asset = resolveImage(src);
+// Nunca se generan variantes más anchas que el original.
+const usableWidths = asset ? [...new Set(widths.map((w) => Math.min(w, asset.width)))] : [];
+---
+
+{
+  asset ? (
+    <Image
+      src={asset}
+      alt={alt}
+      title={title}
+      format="webp"
+      width={Math.max(...usableWidths)}
+      widths={usableWidths}
+      sizes={sizes}
+      class={className}
+      style={style}
+      loading={loading}
+    />
+  ) : (
+    <img src={src} alt={alt} title={title} class={className} style={style} loading={loading} decoding="async" />
+  )
+}

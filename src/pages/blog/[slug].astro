@@ -2,30 +2,26 @@
 import { CollectionEntry, getCollection, render } from "astro:content";
 import { BlogSchema } from "../../content.config";
 import PostLayout from "../../layouts/PostLayout.astro";
-import createSlug from "../../lib/createSlug"
+import createSlug, { legacySlugFromTitle } from "../../lib/createSlug"
 
 export async function getStaticPaths() {
   const postEntries = await getCollection("blog");
   const paths = [];
 
   for (const entry of postEntries) {
-    const titleSlug = createSlug(entry.data.title, entry.id);
-    const customSlug = entry.data.slug;
+    // URL definitiva del post: el `slug` del frontmatter o, si no hay, el generado desde el título.
+    const finalSlug = createSlug(entry.data.title, entry.id, entry.data.slug);
+    paths.push({ params: { slug: finalSlug }, props: { entry, redirectTo: null } });
 
-    if (customSlug && customSlug !== titleSlug) {
-      paths.push({
-        params: { slug: customSlug },
-        props: { entry, redirectTo: null },
-      });
-      paths.push({
-        params: { slug: titleSlug },
-        props: { entry, redirectTo: `/blog/${customSlug}` },
-      });
-    } else {
-      paths.push({
-        params: { slug: titleSlug },
-        props: { entry, redirectTo: null },
-      });
+    // URLs antiguas que deben seguir funcionando: el slug del título (cuando hay `slug` propio)
+    // y el slug antiguo sin tildes ("tecnolgico").
+    const oldSlugs = new Set([
+      createSlug(entry.data.title, entry.id),
+      legacySlugFromTitle(entry.data.title),
+    ]);
+    oldSlugs.delete(finalSlug);
+    for (const slug of oldSlugs) {
+      paths.push({ params: { slug }, props: { entry, redirectTo: `/blog/${finalSlug}/` } });
     }
   }
 

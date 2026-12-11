@@ -24,7 +24,7 @@ To do this they captured the emotional vectors contained in the model, performin
 </p>
 
 <figure style="text-align: center;">
-  <img src="/Blog/RelacionEmocional.png" alt="Diagram of the relationship between emotional vectors" title="Diagram of the relationship between emotional vectors" style="max-width: 60%; height: auto; margin: 0 auto; display: block;">
+  <img src="/Blog/RelacionEmocional.webp" alt="Diagram of the relationship between emotional vectors" title="Diagram of the relationship between emotional vectors" style="max-width: 60%; height: auto; margin: 0 auto; display: block;">
   <figcaption>Figure 1: Similarity map between the 171 emotional vectors found in Claude Sonnet 4.5. Red tones indicate emotions with similar representations; blue ones, opposite. Source: Anthropic (2026).</figcaption>
 </figure>
 
@@ -48,7 +48,7 @@ In the following figure we can see how given the same response different emotion
 </p>
 
 <figure style="text-align: center;">
-  <img src="/Blog/ActivacionVectorial.png" alt="Token by token activation of different emotional vectors given the same message" title="Token by token activation of different emotional vectors given the same message" style="max-width: 90%; height: auto; margin: 0 auto; display: block;">
+  <img src="/Blog/ActivacionVectorial.webp" alt="Token by token activation of different emotional vectors given the same message" title="Token by token activation of different emotional vectors given the same message" style="max-width: 90%; height: auto; margin: 0 auto; display: block;">
   <figcaption>Figure 2: Token by token activation of different emotional vectors (Happy, Calm, Loving, Proud, Desperate, Sad) given the same message from an enthusiastic user. The same model response activates different vectors depending on the emotion measured. Source: Anthropic (2026).</figcaption>
 </figure>
 

@@ -29,7 +29,7 @@ Con la intervención de la IA y la tecnología en la gestión de personas fallec
 Uno de los mayores hitos se alcanzó en 2020, cuando la cadena surcoreana MBC emitió el documental "I Met You", en el que una madre pudo "reencontrarse" con su hija, fallecida en 2016 a los 7 años debido a una enfermedad rara. En el documental podemos observar varios momentos en los que la madre está completamente cubierta con equipamiento de croma, y después el plano cambia al mundo de realidad virtual, donde se reúne con su hija.
 </p>
 <figure>
-  <img src="/Blog/AIMother.jpg" alt="Mother with her digital daughter" title="Mother and digital daughter">
+  <img src="/Blog/AIMother.webp" alt="Mother with her digital daughter" title="Mother and digital daughter">
   <figcaption>Figura 1: Madre con su hija digital.</figcaption>
 </figure>
 

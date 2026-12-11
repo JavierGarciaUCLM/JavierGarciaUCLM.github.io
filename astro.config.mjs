@@ -7,10 +7,16 @@ import tailwind from "@astrojs/tailwind";
 export default defineConfig({
   site: 'https://javiergarciatercero.es',
   compressHTML: true,
+  // El proyecto Divino pasó a llamarse mapa.wine: las URLs antiguas siguen funcionando.
+  redirects: {
+    '/projects/Divino': '/projects/mapa-wine/',
+    '/projects/es/Divino': '/projects/es/mapa-wine/',
+  },
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/store/'),
+      // Notes y Store siguen publicados, pero solo se llega escribiendo la URL.
+      filter: (page) => !page.includes('/store/') && !page.includes('/notes/'),
       serialize(item) {
         if (item.url.includes('/blog/') && !item.url.includes('/tag/')) {
           return { ...item, changefreq: 'monthly', priority: 0.8 };

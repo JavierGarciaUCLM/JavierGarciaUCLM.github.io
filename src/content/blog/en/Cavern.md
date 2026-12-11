@@ -24,7 +24,7 @@ In Plato's myth there exists an exterior which the prisoner can reach, but, what
 </p>
 
 <figure style="text-align: center;">
-  <img src="/Blog/RepresentacionCaverna.png" alt="Representation of the Allegory of the Cave" title="Representation of the Allegory of the Cave" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+  <img src="/Blog/RepresentacionCaverna.webp" alt="Representation of the Allegory of the Cave" title="Representation of the Allegory of the Cave" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
   <figcaption>Figure 1: Graphic representation of the Allegory of the Cave</figcaption>
 </figure>
 

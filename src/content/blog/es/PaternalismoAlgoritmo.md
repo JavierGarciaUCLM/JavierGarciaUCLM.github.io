@@ -59,7 +59,7 @@ Un ejemplo claro en Cataluña es RisCanvi, una herramienta institucional para va
     style="display: inline-block;"
   >
     <img
-      src="/Blog/RisCanvis.png"
+      src="/Blog/RisCanvis.webp"
       alt="Captura del reportaje sobre RisCanvi (El Confidencial)"
       style="max-width: 60%; height: auto; margin: 0 auto; display: block; cursor: pointer;"
       loading="lazy"

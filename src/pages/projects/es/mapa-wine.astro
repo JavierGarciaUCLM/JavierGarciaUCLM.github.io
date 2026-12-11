@@ -1,21 +1,35 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import LanguageToggle from "../../../components/LanguageToggle.astro";
+import OptimizedImage from "../../../components/OptimizedImage.astro";
 ---
 
-<BaseLayout title="Divino, el mapa del vino español" sideBarActiveItemID="projects">
-  <LanguageToggle lang="es" translationUrl="/projects/Divino" />
+<BaseLayout title="mapa.wine, el mapa del vino español" description="Cómo está construido mapa.wine, el mapa interactivo del vino español: Next.js en Cloudflare Workers, D1, teselas vectoriales con MapLibre y correo transaccional." image="/mapa-wine.png" sideBarActiveItemID="projects" lang="es" translationUrl="/projects/mapa-wine/">
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "mapa.wine",
+      "url": "https://mapa.wine",
+      "description": "Mapa interactivo para descubrir bodegas y denominaciones de origen de España.",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "creator": { "@type": "Person", "name": "Javier García Tercero", "url": Astro.site?.toString() }
+    })} />
+  </Fragment>
+  <LanguageToggle lang="es" translationUrl="/projects/mapa-wine" />
   <div class="w-full max-w-4xl px-6 py-8 mx-auto">
     <!-- Título y subtítulo -->
-    <h1 class="text-4xl font-bold mb-2">Divino</h1>
+    <h1 class="text-4xl font-bold mb-2">mapa.wine</h1>
     <p class="text-gray-500 text-md mb-4">El mapa del vino español</p>
 
     <!-- Qué es el proyecto -->
     <div class="text-lg leading-relaxed space-y-4">
       <p>
-        <strong>Divino</strong> es un mapa interactivo para descubrir bodegas españolas. La idea nació de una
+        <a href="https://mapa.wine" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80"><strong>mapa.wine</strong></a> es un mapa interactivo para descubrir bodegas españolas. La idea nació de una
         frustración, en la cual en el mundo del vino siempre ves los mismos cuatro nombres y las mismas denominaciones, mientras
-        cientos de bodegas pequeñas que merecen la pena se quedan invisibles. En Divino cada bodega ocupa el mismo
+        cientos de bodegas pequeñas que merecen la pena se quedan invisibles. En mapa.wine cada bodega ocupa el mismo
         espacio en el mapa, sin importar su tamaño, y quien descubre una aterriza directamente en su propia página.
         Es, por encima de todo, un proyecto sobre dar visibilidad a quienes normalmente no la tienen. Lo que empezó
         como un mapa con unas chinchetas acabó siendo un ejercicio de ingeniería de principio a fin, y lo que sigue
@@ -51,8 +65,8 @@ import LanguageToggle from "../../../components/LanguageToggle.astro";
       </p>
 
       <figure style="text-align: center;">
-        <img src="/DivinoWebAdmin.png" alt="Panel de administración de Divino" title="Panel de administración de Divino" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
-        <figcaption>Figura 1: Panel de administración de <em>Divino</em>.</figcaption>
+        <OptimizedImage src="/mapa-wine-admin.png" alt="Panel de administración de mapa.wine" title="Panel de administración de mapa.wine" style="max-width: 100%; height: auto; margin: 0 auto; display: block;" widths={[640, 1280]} sizes="(min-width: 900px) 800px, 100vw" />
+        <figcaption>Figura 1: Panel de administración de <em>mapa.wine</em>.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-semibold mt-6">El mapa: teselas vectoriales sobre WebGL</h2>
@@ -69,8 +83,8 @@ import LanguageToggle from "../../../components/LanguageToggle.astro";
       </p>
 
       <figure style="text-align: center;">
-        <img src="/DivinoWeb.png" alt="Divino, el mapa del vino español" title="Divino, el mapa del vino español" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
-        <figcaption>Figura 2: <em>Divino</em>, mapa interactivo de bodegas españolas.</figcaption>
+        <OptimizedImage src="/mapa-wine-web.png" alt="mapa.wine, el mapa del vino español" title="mapa.wine, el mapa del vino español" style="max-width: 100%; height: auto; margin: 0 auto; display: block;" widths={[640, 1280]} sizes="(min-width: 900px) 800px, 100vw" />
+        <figcaption>Figura 2: <em>mapa.wine</em>, mapa interactivo de bodegas españolas.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-semibold mt-6">Límites reales de las denominaciones</h2>
@@ -87,7 +101,7 @@ import LanguageToggle from "../../../components/LanguageToggle.astro";
 
       <h2 class="text-2xl font-semibold mt-6">Correo transaccional y entregabilidad</h2>
       <p>
-        Divino también se comunica con las bodegas, lo que me metió en la madriguera de conseguir que el correo
+        mapa.wine también se comunica con las bodegas, lo que me metió en la madriguera de conseguir que el correo
         <em>realmente llegue</em>. Enviar un mensaje de forma programática es fácil, que pase los filtros de spam y
         llegue hasta la bandeja de entrada es en sí un pequeño problema de sistemas. El envío se hace con
         <strong>Resend</strong>, configurando la pila de
@@ -100,8 +114,8 @@ import LanguageToggle from "../../../components/LanguageToggle.astro";
       </p>
 
       <figure style="text-align: center;">
-        <img src="/DivinoWebMail.png" alt="Sistema de envío de correo de Divino" title="Sistema de envío de correo de Divino" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
-        <figcaption>Figura 3: Sistema de envío de correo interno de <em>Divino</em>.</figcaption>
+        <OptimizedImage src="/mapa-wine-mail.png" alt="Sistema de envío de correo de mapa.wine" title="Sistema de envío de correo de mapa.wine" style="max-width: 100%; height: auto; margin: 0 auto; display: block;" widths={[640, 1280]} sizes="(min-width: 900px) 800px, 100vw" />
+        <figcaption>Figura 3: Sistema de envío de correo interno de <em>mapa.wine</em>.</figcaption>
       </figure>
 
 
@@ -114,7 +128,7 @@ import LanguageToggle from "../../../components/LanguageToggle.astro";
 
       <h2 class="text-2xl font-semibold mt-6">Lo que me llevo</h2>
       <p>
-        Divino es el proyecto donde se plasma toda la teoría de la carrera. Computación en el edge, bases de
+        mapa.wine es el proyecto donde se plasma toda la teoría de la carrera. Computación en el edge, bases de
         datos serverless, renderizado geoespacial sobre WebGL, modelado y limpieza de datos, DNS y protocolos de
         correo, criptografía aplicada, rendimiento en el front-end… Me llevo  una forma de pensar sobre construir software de 
         principio a fin.
@@ -122,21 +136,22 @@ import LanguageToggle from "../../../components/LanguageToggle.astro";
 
       <p>
         Ahora, a seguir manteniendo y ampliando funcionalidades de la web. Se puede ver en
-        <a
-          href="https://mapa.wine"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-primary underline underline-offset-2 hover:opacity-80"
-        >mapa.wine</a>.
+        <a href="https://mapa.wine" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">mapa.wine</a>.
       </p>
 
-      <p>Aquí el mapa interactivo de la web:</p>
-      <iframe
-        src="https://mapa.wine/embed?ui=off"
-        style="width:100%;aspect-ratio:3/2;border:0"
-        loading="lazy"
-        title="DIVINO | El mapa del vino español"
-      ></iframe>
+      <!-- Un iframe no cuenta como enlace para los buscadores: el pie lleva el enlace real a la web. -->
+      <figure>
+        <iframe
+          src="https://mapa.wine/embed?ui=off"
+          style="width:100%;aspect-ratio:3/2;border:0"
+          loading="lazy"
+          title="mapa.wine | El mapa interactivo del vino español"
+        ></iframe>
+        <figcaption class="text-sm text-center mt-2">
+          Mapa interactivo de bodegas y denominaciones de origen de España, servido desde
+          <a href="https://mapa.wine" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">mapa.wine, el mapa del vino español</a>.
+        </figcaption>
+      </figure>
     </div>
   </div>
 </BaseLayout>

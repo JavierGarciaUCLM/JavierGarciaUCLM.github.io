@@ -1,5 +1,5 @@
 ---
-import { type StoreSchema } from "../content/config";
+import { type StoreSchema } from "../content.config";
 import BaseLayout from "./BaseLayout.astro";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
@@ -21,21 +21,21 @@ const {
 
 dayjs.extend(localizedFormat);
 const displayDate = dayjs(updatedDate).format("ll");
-import { Image } from "astro:assets";
+import OptimizedImage from "../components/OptimizedImage.astro";
 ---
 
-<BaseLayout title={title} description={description} image={heroImage}>
-  <main class="md:flex md:justify-center">
+<BaseLayout title={title} description={description} image={heroImage} noindex>
+  <div class="md:flex md:justify-center">
     <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
       {
         heroImage && (
-          <Image width={750} height={422} format="webp" src={heroImage} alt={title} class="w-full mb-6" />
+          <OptimizedImage src={heroImage} alt={title} widths={[480, 750, 1200]} sizes="(min-width: 800px) 750px, 100vw" class="w-full mb-6" loading="eager" />
         )
       }
       <div class="">
         <h1 class="title my-2 text-4xl font-bold">
           {title}
-          {badge && <div class="badge badge-secondary mx-2">{badge}</div>}
+          {badge && <span class="badge badge-secondary mx-2">{badge}</span>}
         </h1>
         <div class="flex place-content-between items-center">
           <div class="grow md:grow-0">
@@ -57,5 +57,5 @@ import { Image } from "astro:assets";
       <div class="divider my-2"></div>
       <slot />
     </article>
-  </main>
+  </div>
 </BaseLayout>

@@ -39,7 +39,7 @@ One of the biggest milestones was achieved in 2020, the South Korean network MBC
 In the documentary we can observe several moments in which the mother is fully covered of green screen and then the frame changes into the VR world, where she reunites with her daughter.
 </p>
 <figure>
-  <img src="/Blog/AIMother.jpg" alt="Mother with her digital daughter" title="Mother and digital daughter">
+  <img src="/Blog/AIMother.webp" alt="Mother with her digital daughter" title="Mother and digital daughter">
   <figcaption>Figure 1: Mother with her digital daughter.</figcaption>
 </figure>
 

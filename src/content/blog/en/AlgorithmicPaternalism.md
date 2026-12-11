@@ -59,7 +59,7 @@ A clear example in Catalonia is RisCanvi, an institutional tool for assessing ri
     style="display: inline-block;"
   >
     <img
-      src="/Blog/RisCanvis.png"
+      src="/Blog/RisCanvis.webp"
       alt="Screenshot of the RisCanvi report (El Confidencial)"
       style="max-width: 60%; height: auto; margin: 0 auto; display: block; cursor: pointer;"
       loading="lazy"

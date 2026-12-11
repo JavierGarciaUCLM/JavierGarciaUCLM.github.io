@@ -24,7 +24,7 @@ En el mito de Platón existe un exterior el cual el prisionero puede alcanzar, p
 </p>
 
 <figure style="text-align: center;">
-  <img src="/Blog/RepresentacionCaverna.png" alt="Representación del mito de la caverna" title="Representación del mito de la caverna" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+  <img src="/Blog/RepresentacionCaverna.webp" alt="Representación del mito de la caverna" title="Representación del mito de la caverna" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
   <figcaption>Figura 1: Representación gráfica del Mito de la Caverna</figcaption>
 </figure>
 

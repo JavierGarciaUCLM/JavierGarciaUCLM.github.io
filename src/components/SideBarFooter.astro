@@ -68,16 +68,16 @@
   </a>
 
 
-  <a
+  <div
     class="mx-3"
-    aria-label="Light-Dark mode"
     title="Light-Dark mode"
   >
     <label class="swap swap-rotate">
       <input
     id="theme-toggle-checkbox"
     type="checkbox"
-    onClick="toggleTheme()"
+    aria-label="Light-Dark mode"
+    onclick="toggleTheme()"
   />
       <!-- Icono de Sol (cuando está en "swap-on") -->
       <svg class="swap-on fill-current w-6 h-6" viewBox="0 0 24 24">
@@ -88,7 +88,7 @@
         <path d="M21.64 13A9 9 0 1111 3.36 7 7 0 0021.64 13z" />
       </svg>
     </label>
-  </a>
+  </div>
 </div>
 
 <script is:inline>

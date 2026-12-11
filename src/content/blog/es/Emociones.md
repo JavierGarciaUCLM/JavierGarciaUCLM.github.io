@@ -24,7 +24,7 @@ Para poder hacer esto capturaron los vectores emocionales que contiene el modelo
 </p>
 
 <figure style="text-align: center;">
-  <img src="/Blog/RelacionEmocional.png" alt="Esquema de relación de los vectores emocionales" title="Esquema de relación de los vectores emocionales" style="max-width: 60%; height: auto; margin: 0 auto; display: block;">
+  <img src="/Blog/RelacionEmocional.webp" alt="Esquema de relación de los vectores emocionales" title="Esquema de relación de los vectores emocionales" style="max-width: 60%; height: auto; margin: 0 auto; display: block;">
   <figcaption>Figura 1: Mapa de similitud entre los 171 vectores emocionales encontrados en Claude Sonnet 4.5. Los tonos rojos indican emociones con representaciones similares; los azules, opuestas. Fuente: Anthropic (2026).</figcaption>
 </figure>
 
@@ -48,7 +48,7 @@ En la siguiente figura se puede ver cómo ante la misma respuesta se activan dif
 </p>
 
 <figure style="text-align: center;">
-  <img src="/Blog/ActivacionVectorial.png" alt="Activación token a token de distintos vectores emocionales ante el mismo mensaje" title="Activación token a token de distintos vectores emocionales ante el mismo mensaje" style="max-width: 90%; height: auto; margin: 0 auto; display: block;">
+  <img src="/Blog/ActivacionVectorial.webp" alt="Activación token a token de distintos vectores emocionales ante el mismo mensaje" title="Activación token a token de distintos vectores emocionales ante el mismo mensaje" style="max-width: 90%; height: auto; margin: 0 auto; display: block;">
   <figcaption>Figura 2: Activación token a token de distintos vectores emocionales (Happy, Calm, Loving, Proud, Desperate, Sad) ante el mismo mensaje de un usuario entusiasmado. La misma respuesta del modelo activa vectores diferentes según la emoción medida. Fuente: Anthropic (2026).</figcaption>
 </figure>
 

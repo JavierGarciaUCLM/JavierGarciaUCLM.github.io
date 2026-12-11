@@ -1,8 +1,9 @@
 ---
-import { type BlogSchema } from "../content/config";
+import { type BlogSchema } from "../content.config";
 import BaseLayout from "./BaseLayout.astro";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
+import "dayjs/locale/es";
 
 export interface Props extends BlogSchema {
   lang?: string;
@@ -10,17 +11,20 @@ export interface Props extends BlogSchema {
 
 const { title, description, pubDate, updatedDate, heroImage, badge, tags = [], lang, translationUrl } = Astro.props;
 dayjs.extend(localizedFormat);
-const displayDate = dayjs(pubDate).format("ll")
-import { Image } from "astro:assets";
+const dateLocale = lang === "es" ? "es" : "en";
+const formatDate = (date: Date) => dayjs(date).locale(dateLocale).format("ll");
+const displayDate = formatDate(pubDate);
+import OptimizedImage from "../components/OptimizedImage.astro";
 ---
 
-<BaseLayout title={title} description={description} image={heroImage} ogType="article">
+<BaseLayout title={title} description={description} image={heroImage} ogType="article" lang={lang} translationUrl={translationUrl}>
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": title,
       "description": description,
+      "inLanguage": lang,
       "datePublished": pubDate.toISOString(),
       "dateModified": (updatedDate ?? pubDate).toISOString(),
       "url": Astro.url.toString(),
@@ -59,11 +63,11 @@ import { Image } from "astro:assets";
       </div>
     )}
   </div>
-  <main class="md:flex md:justify-center">
+  <div class="md:flex md:justify-center">
     <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
-      {heroImage && <Image width={750} height={422} format="webp" src={heroImage} alt={title} class="w-full mb-6 max-w-[60%] mx-auto" />}
+      {heroImage && <OptimizedImage src={heroImage} alt={title} widths={[450, 900]} sizes="(min-width: 800px) 450px, 60vw" class="w-full mb-6 max-w-[60%] mx-auto" loading="eager" />}
       <h1 class="title my-2 text-4xl font-bold">{title}</h1>
-      {pubDate && <time>{displayDate}</time>}
+      {pubDate && <time datetime={dayjs(pubDate).format("YYYY-MM-DD")}>{displayDate}</time>}
       <br />
       {badge && <div class="badge badge-secondary my-1">{badge}</div>}
       {
@@ -78,12 +82,12 @@ import { Image } from "astro:assets";
         updatedDate && (
           <div>
             {" "}
-            Last updated on <time>{updatedDate}</time>{" "}
+            {lang === "es" ? "Actualizado el" : "Last updated on"} <time datetime={dayjs(updatedDate).format("YYYY-MM-DD")}>{formatDate(updatedDate)}</time>{" "}
           </div>
         )
       }
       <div class="divider my-2"></div>
       <slot />
     </article>
-  </main>
+  </div>
 </BaseLayout>

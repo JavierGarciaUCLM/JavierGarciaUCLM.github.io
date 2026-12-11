@@ -14,6 +14,8 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
     <link rel="alternate" hreflang="es" href={new URL('/cv-es/', Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL('/cv/', Astro.site)} />
   </Fragment>
+  <h1 class="sr-only">Currículum · Javier García Tercero</h1>
+
 
   <div class="relative">
     <div class="absolute top-1 right-1 z-10 flex gap-3">
@@ -27,7 +29,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   </div>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Perfil</div>
+    <h2 class="text-3xl w-full font-bold">Perfil</h2>
   </div>
 
   <div class="mb-4 text-justify">
@@ -44,7 +46,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   </div>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Investigación</div>
+    <h2 class="text-3xl w-full font-bold">Investigación</h2>
   </div>
 
   <div class="time-line-container grid gap-4 mb-10">
@@ -77,7 +79,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   </div>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Educación</div>
+    <h2 class="text-3xl w-full font-bold">Educación</h2>
   </div>
 
   <div class="time-line-container grid gap-4 mb-10">
@@ -94,7 +96,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   </div>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Experiencia</div>
+    <h2 class="text-3xl w-full font-bold">Experiencia</h2>
   </div>
 
   <div class="time-line-container mb-10">
@@ -110,7 +112,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   </div>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Premios y proyectos</div>
+    <h2 class="text-3xl w-full font-bold">Premios y proyectos</h2>
   </div>
 
   <div class="time-line-container mb-10">
@@ -120,14 +122,17 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
       description="Agente de datos con IA para el análisis de accidentes de carretera."
     />
     <TimeLineElement
-      title="DIVINO / mapa.wine"
+      title="mapa.wine"
       subtitle="Desde 2025 · Cofundador"
       description="Directorio geolocalizado de ~3.943 bodegas españolas: pipeline de scraping, fuzzy-matching y geocodificación. Next.js, Turso, Cloudflare."
-    />
+    >
+      <a href="https://mapa.wine" target="_blank" rel="noopener" class="underline">mapa.wine</a> ·
+      <a href="/projects/es/mapa-wine/" class="underline">Cómo está construido</a>
+    </TimeLineElement>
   </div>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Certificaciones</div>
+    <h2 class="text-3xl w-full font-bold">Certificaciones</h2>
   </div>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
@@ -142,7 +147,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   </ul>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Voluntariado</div>
+    <h2 class="text-3xl w-full font-bold">Voluntariado</h2>
   </div>
 
   <div class="time-line-container mb-10">
@@ -163,7 +168,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   </div>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Competencias</div>
+    <h2 class="text-3xl w-full font-bold">Competencias</h2>
   </div>
 
   <div class="mb-10 grid gap-3">

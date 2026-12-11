@@ -1,19 +1,33 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import LanguageToggle from "../../components/LanguageToggle.astro";
+import OptimizedImage from "../../components/OptimizedImage.astro";
 ---
 
-<BaseLayout title="Divino, The Map of Spanish Wine" sideBarActiveItemID="projects">
-  <LanguageToggle lang="en" translationUrl="/projects/es/Divino" />
+<BaseLayout title="mapa.wine, The Map of Spanish Wine" description="How mapa.wine, the interactive map of Spanish wine, is built: Next.js on Cloudflare Workers, D1, vector tiles with MapLibre and transactional email." image="/mapa-wine.png" sideBarActiveItemID="projects" lang="en" translationUrl="/projects/es/mapa-wine/">
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "mapa.wine",
+      "url": "https://mapa.wine",
+      "description": "Interactive map to discover Spanish wineries and denominations of origin.",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "creator": { "@type": "Person", "name": "Javier García Tercero", "url": Astro.site?.toString() }
+    })} />
+  </Fragment>
+  <LanguageToggle lang="en" translationUrl="/projects/es/mapa-wine" />
   <div class="w-full max-w-4xl px-6 py-8 mx-auto">
-    <h1 class="text-4xl font-bold mb-2">Divino</h1>
+    <h1 class="text-4xl font-bold mb-2">mapa.wine</h1>
     <p class="text-gray-500 text-md mb-4">The map of Spanish wine</p>
 
     <div class="text-lg leading-relaxed space-y-4">
       <p>
-        <strong>Divino</strong> is an interactive map to discover Spanish wineries. The idea came from a
+        <a href="https://mapa.wine" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80"><strong>mapa.wine</strong></a> is an interactive map to discover Spanish wineries. The idea came from a
         frustration, in which in the wine world you always see the same four names and the same denominations, while
-        hundreds of small wineries that deserve attention remain invisible. In Divino every winery takes up the same
+        hundreds of small wineries that deserve attention remain invisible. In mapa.wine every winery takes up the same
         space on the map, regardless of its size, and whoever discovers one lands directly on its own page.
         It is, above all, a project about giving visibility to those who normally do not have it. What started
         as a map with a few pins ended up being an engineering exercise from start to finish, and what follows
@@ -49,8 +63,8 @@ import LanguageToggle from "../../components/LanguageToggle.astro";
       </p>
 
       <figure style="text-align: center;">
-        <img src="/DivinoWebAdmin.png" alt="Divino admin panel" title="Divino admin panel" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
-        <figcaption>Figure 1: <em>Divino</em> admin panel.</figcaption>
+        <OptimizedImage src="/mapa-wine-admin.png" alt="mapa.wine admin panel" title="mapa.wine admin panel" style="max-width: 100%; height: auto; margin: 0 auto; display: block;" widths={[640, 1280]} sizes="(min-width: 900px) 800px, 100vw" />
+        <figcaption>Figure 1: <em>mapa.wine</em> admin panel.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-semibold mt-6">The map: vector tiles over WebGL</h2>
@@ -67,8 +81,8 @@ import LanguageToggle from "../../components/LanguageToggle.astro";
       </p>
 
       <figure style="text-align: center;">
-        <img src="/DivinoWeb.png" alt="Divino, the map of Spanish wine" title="Divino, the map of Spanish wine" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
-        <figcaption>Figure 2: <em>Divino</em>, interactive map of Spanish wineries.</figcaption>
+        <OptimizedImage src="/mapa-wine-web.png" alt="mapa.wine, the map of Spanish wine" title="mapa.wine, the map of Spanish wine" style="max-width: 100%; height: auto; margin: 0 auto; display: block;" widths={[640, 1280]} sizes="(min-width: 900px) 800px, 100vw" />
+        <figcaption>Figure 2: <em>mapa.wine</em>, interactive map of Spanish wineries.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-semibold mt-6">Real denomination boundaries</h2>
@@ -85,7 +99,7 @@ import LanguageToggle from "../../components/LanguageToggle.astro";
 
       <h2 class="text-2xl font-semibold mt-6">Transactional email and deliverability</h2>
       <p>
-        Divino also communicates with wineries, which pulled me down the rabbit hole of getting email to
+        mapa.wine also communicates with wineries, which pulled me down the rabbit hole of getting email to
         <em>actually arrive</em>. Sending a message programmatically is easy, getting it past spam filters and
         into the inbox is a small systems problem in its own right. Sending is done with
         <strong>Resend</strong>, configuring the full authentication stack on a custom domain,
@@ -98,8 +112,8 @@ import LanguageToggle from "../../components/LanguageToggle.astro";
       </p>
 
       <figure style="text-align: center;">
-        <img src="/DivinoWebMail.png" alt="Divino internal mail system" title="Divino internal mail system" style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
-        <figcaption>Figure 3: <em>Divino</em> internal mail system.</figcaption>
+        <OptimizedImage src="/mapa-wine-mail.png" alt="mapa.wine internal mail system" title="mapa.wine internal mail system" style="max-width: 100%; height: auto; margin: 0 auto; display: block;" widths={[640, 1280]} sizes="(min-width: 900px) 800px, 100vw" />
+        <figcaption>Figure 3: <em>mapa.wine</em> internal mail system.</figcaption>
       </figure>
 
 
@@ -112,7 +126,7 @@ import LanguageToggle from "../../components/LanguageToggle.astro";
 
       <h2 class="text-2xl font-semibold mt-6">What I take away</h2>
       <p>
-        Divino is the project where all the theory from the degree comes together. Edge computing, serverless
+        mapa.wine is the project where all the theory from the degree comes together. Edge computing, serverless
         databases, geospatial rendering over WebGL, data modelling and cleaning, DNS and email protocols,
         applied cryptography, front-end performance… I take away a way of thinking about building software from
         start to finish.
@@ -120,20 +134,22 @@ import LanguageToggle from "../../components/LanguageToggle.astro";
 
       <p>
         Now, to keep maintaining and expanding the website's features. It can be seen at
-        <a
-          href="https://mapa.wine"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-primary underline underline-offset-2 hover:opacity-80"
-        >mapa.wine</a>.
+        <a href="https://mapa.wine" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">mapa.wine</a>.
       </p>
-      <p>Here you have an interactive map from Divino's web:</p>
-      <iframe
-        src="https://mapa.wine/embed?ui=off"
-        style="width:100%;aspect-ratio:3/2;border:0"
-        loading="lazy"
-        title="DIVINO | El mapa del vino español"
-      ></iframe>
+
+      <!-- An iframe does not count as a link for search engines: the caption carries the real link to the site. -->
+      <figure>
+        <iframe
+          src="https://mapa.wine/embed?ui=off"
+          style="width:100%;aspect-ratio:3/2;border:0"
+          loading="lazy"
+          title="mapa.wine | The interactive map of Spanish wine"
+        ></iframe>
+        <figcaption class="text-sm text-center mt-2">
+          Interactive map of Spanish wineries and denominations of origin, served from
+          <a href="https://mapa.wine" target="_blank" rel="noopener" class="text-primary underline underline-offset-2 hover:opacity-80">mapa.wine, the map of Spanish wine</a>.
+        </figcaption>
+      </figure>
     </div>
   </div>
 </BaseLayout>

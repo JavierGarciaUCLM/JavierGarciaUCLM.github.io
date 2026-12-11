@@ -11,9 +11,9 @@ export async function getStaticPaths({ paginate }) {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title="Store" sideBarActiveItemID="store">
-<div class="text-3xl w-full font-bold mb-5">Store</div>
-  <ul>
+<BaseLayout title="Store" sideBarActiveItemID="store" noindex>
+<h1 class="text-3xl w-full font-bold mb-5">Store</h1>
+  <div>
     {
       page.data.map((item) => (
         <>
@@ -35,7 +35,7 @@ const { page } = Astro.props;
         </>
       ))
     }
-  </ul>
+  </div>
 
   <div class="flex justify-between">
     {

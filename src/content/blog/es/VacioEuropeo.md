@@ -45,7 +45,7 @@ Pues sorprendentemente poco. El AI Act clasifica los sistemas de IA en niveles d
 </p>
 
 <figure style="text-align: center;">
-  <img src="/Blog/PiramideNivelesIA.jpg" alt="Pirámide de clasificación de riesgos del AI Act" title="Niveles de riesgo del AI Act" style="max-width: 50%; height: auto; margin: 0 auto; display: block;">
+  <img src="/Blog/PiramideNivelesIA.webp" alt="Pirámide de clasificación de riesgos del AI Act" title="Niveles de riesgo del AI Act" style="max-width: 50%; height: auto; margin: 0 auto; display: block;">
   <figcaption>Clasificación de riesgos del AI Act: inaceptable, alto, limitado y mínimo.</figcaption>
 </figure>
 

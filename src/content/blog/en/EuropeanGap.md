@@ -45,7 +45,7 @@ Surprisingly little. The AI Act classifies AI systems by risk levels, and conver
 </p>
 
 <figure style="text-align: center;">
-  <img src="/Blog/PiramideNivelesIA.jpg" alt="Pirámide de clasificación de riesgos del AI Act" title="Niveles de riesgo del AI Act" style="max-width: 50%; height: auto; margin: 0 auto; display: block;">
+  <img src="/Blog/PiramideNivelesIA.webp" alt="Pirámide de clasificación de riesgos del AI Act" title="Niveles de riesgo del AI Act" style="max-width: 50%; height: auto; margin: 0 auto; display: block;">
   <figcaption>Risk classification on the AI Act: unacceptable, high, limited y minimal.</figcaption>
 </figure>
 

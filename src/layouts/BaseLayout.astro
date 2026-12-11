@@ -13,6 +13,8 @@ const {
   sideBarActiveItemID,
   ogType,
   lang = "en",
+  translationUrl,
+  noindex,
 } = Astro.props;
 ---
 <!doctype html>
@@ -41,7 +43,7 @@ const {
   });
 </script>
 
-    <BaseHead title={title} description={description} image={image} ogType={ogType} lang={lang} />
+    <BaseHead title={title} description={description} image={image} ogType={ogType} lang={lang} translationUrl={translationUrl} noindex={noindex} />
     {TRANSITION_API && <ClientRouter />}
     <slot name="head" />
   </head>

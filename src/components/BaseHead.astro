@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import { getImage } from "astro:assets";
+import { resolveImage } from "../lib/images";
+import profileImg from "../assets/img/profile.webp";
 
 export interface Props {
 	title: string;
@@ -7,14 +10,39 @@ export interface Props {
 	image?: string;
 	ogType?: string;
 	lang?: string;
+	// Ruta de la misma página en el otro idioma (en <-> es), si existe.
+	translationUrl?: string;
+	// Páginas ocultas (Notes, Store): accesibles por URL, pero fuera de buscadores.
+	noindex?: boolean;
 }
 
-const { title, description, image = '/social_fondo.webp', ogType = 'website', lang = 'en' } = Astro.props;
+const { title, description, image = '/social_fondo.webp', ogType = 'website', lang = 'en', translationUrl, noindex = false } = Astro.props;
 const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
 const canonicalURL = Astro.site
   ? new URL(Astro.url.pathname, Astro.site)
   : Astro.url;
-const ogImage = new URL(image, Astro.site ?? Astro.url);
+const base = Astro.site ?? Astro.url;
+
+// Imagen social: si está en src/assets/img se genera un PNG (máx. 1200px); si no, se usa tal cual desde public/.
+const ogAsset = resolveImage(image);
+const ogGenerated = ogAsset
+  ? await getImage({ src: ogAsset, width: Math.min(1200, ogAsset.width), format: 'png' })
+  : undefined;
+const ogImage = new URL(ogGenerated?.src ?? image, base);
+const profileImage = await getImage({ src: profileImg, width: 600, format: 'webp' });
+
+// hreflang: esta página + su traducción. x-default apunta a la versión en inglés.
+const otherLang = lang === 'es' ? 'en' : 'es';
+const translationURL = translationUrl
+  ? new URL(translationUrl.trim().replace(/\/?$/, '/'), base)
+  : undefined;
+const alternates = translationURL
+  ? [
+      { hreflang: lang, href: canonicalURL },
+      { hreflang: otherLang, href: translationURL },
+      { hreflang: 'x-default', href: lang === 'en' ? canonicalURL : translationURL },
+    ]
+  : [];
 ---
 
 <!-- Global Metadata -->
@@ -26,11 +54,13 @@ const ogImage = new URL(image, Astro.site ?? Astro.url);
 
 <!-- Canonical & Crawl -->
 <link rel="canonical" href={canonicalURL} />
-<meta name="robots" content="index, follow" />
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
 <meta name="theme-color" content="#f0f0f0" />
 
 <!-- RSS autodiscovery -->
-<link rel="alternate" type="application/rss+xml" title="Javier García Blog" href="/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title="Javier García · Blog (ES)" href="/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title="Javier García · Blog (EN)" href="/blog/en/rss.xml" />
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
@@ -44,9 +74,10 @@ const ogImage = new URL(image, Astro.site ?? Astro.url);
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+{ogGenerated && <meta property="og:image:width" content={String(ogGenerated.attributes.width)} />}
+{ogGenerated && <meta property="og:image:height" content={String(ogGenerated.attributes.height)} />}
 <meta property="og:locale" content={ogLocale} />
+{translationURL && <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_ES'} />}
 <meta property="og:site_name" content="Javier García" />
 
 <!-- Twitter -->
@@ -62,7 +93,7 @@ const ogImage = new URL(image, Astro.site ?? Astro.url);
   "@type": "Person",
   "name": "Javier García Tercero",
   "url": Astro.site?.toString(),
-  "image": new URL("/profile.webp", Astro.site ?? Astro.url).toString(),
+  "image": new URL(profileImage.src, base).toString(),
   "jobTitle": "MuleSoft Developer & AI Researcher",
   "email": "garter.javier@gmail.com",
   "sameAs": [
