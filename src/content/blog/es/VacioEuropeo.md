@@ -69,10 +69,10 @@ Tras este breve análisis, en el que SOLO se ve una pequeña porción de los vac
 <figcaption>— Mustafa Suleyman. (2023). <em>The Coming Wave</em></figcaption>
 
 <p style="text-align: justify;">
-Del 8 de mayo al 3 de junio de 2026, la Comisión Europea tiene abierta una <a href="https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-transparency-obligations-under-ai-act" target="_blank">consulta pública</a> sobre las directrices de transparencia del Artículo 50 del AI Act. He presentado una contribución formal argumentando la reclasificación de los sistemas conversacionales con capacidades empáticas como sistemas de alto riesgo, mediante la activación del Artículo 7(1) para modificar el Anexo III. Dejo un enlace a un documento de ejemplo generado por Claude que desarrolla este post con un estilo mucho más formal:
+Del 8 de mayo al 3 de junio de 2026, la Comisión Europea tiene abierta una <a href="https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-transparency-obligations-under-ai-act" target="_blank" rel="noopener">consulta pública</a> sobre las directrices de transparencia del Artículo 50 del AI Act. He presentado una contribución formal argumentando la reclasificación de los sistemas conversacionales con capacidades empáticas como sistemas de alto riesgo, mediante la activación del Artículo 7(1) para modificar el Anexo III. Dejo un enlace a un documento de ejemplo generado por Claude que desarrolla este post con un estilo mucho más formal:
 </p>
 
-<a href="/docs/PolicyBrief.pdf" target="_blank">Consulta el documento completo aquí</a>
+<a href="/docs/PolicyBrief.pdf" target="_blank" rel="noopener">Consulta el documento completo aquí</a>
 
 <!-- copiado del anterior blog -->
 <section

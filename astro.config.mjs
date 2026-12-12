@@ -16,7 +16,9 @@ export default defineConfig({
     mdx(),
     sitemap({
       // Notes y Store siguen publicados, pero solo se llega escribiendo la URL.
-      filter: (page) => !page.includes('/store/') && !page.includes('/notes/'),
+      // Tampoco las URLs antiguas de etiquetas ("/blog/tag/IA/"), que solo redirigen a las nuevas en minúsculas.
+      filter: (page) => !page.includes('/store/') && !page.includes('/notes/')
+        && (!page.includes('/tag/') || /\/tag\/[a-z0-9-]+\/(\d+\/)?$/.test(page)),
       serialize(item) {
         if (item.url.includes('/blog/') && !item.url.includes('/tag/')) {
           return { ...item, changefreq: 'monthly', priority: 0.8 };

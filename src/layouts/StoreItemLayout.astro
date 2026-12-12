@@ -32,7 +32,7 @@ import OptimizedImage from "../components/OptimizedImage.astro";
           <OptimizedImage src={heroImage} alt={title} widths={[480, 750, 1200]} sizes="(min-width: 800px) 750px, 100vw" class="w-full mb-6" loading="eager" />
         )
       }
-      <div class="">
+      <div>
         <h1 class="title my-2 text-4xl font-bold">
           {title}
           {badge && <span class="badge badge-secondary mx-2">{badge}</span>}
@@ -45,12 +45,12 @@ import OptimizedImage from "../components/OptimizedImage.astro";
           <div>
             {
               custom_link && (
-                <a class="btn btn-outline grow md:grow-0 ml-4" href={custom_link} target="_blank">
+                <a class="btn btn-outline grow md:grow-0 ml-4" href={custom_link} target="_blank" rel="noopener">
                   {custom_link_label}
                 </a>
               )
             }
-            <a class="btn btn-primary grow md:grow-0 ml-4" href={checkoutUrl} target="_blank">Buy Now</a>
+            <a class="btn btn-primary grow md:grow-0 ml-4" href={checkoutUrl} target="_blank" rel="noopener">Buy Now</a>
           </div>
         </div>
       </div>

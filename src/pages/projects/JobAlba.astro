@@ -26,7 +26,7 @@ import Cajita from "../../layouts/Cajita.astro";
 
       <p>
         Android-based application developed and deployed in collaboration with
-        <a href="https://github.com/Agustin-dotcom" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">
+        <a href="https://github.com/Agustin-dotcom" target="_blank" rel="noopener noreferrer" class="underline">
           <strong>Agustín Prieto</strong>
         </a>. The initial prototype and user interface were meticulously designed in Figma, focusing on user experience and intuitive navigation.
       </p>
@@ -40,14 +40,14 @@ import Cajita from "../../layouts/Cajita.astro";
         The application is intended to be distributed via app stores like the Google Play Store for easy access and broad user reach.
       </p>
 
-      <a href="https://www.youtube.com/watch?v=QslaCczt914" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">
+      <a href="https://www.youtube.com/watch?v=QslaCczt914" target="_blank" rel="noopener noreferrer" class="underline">
         <strong>Video presentation of JobAlba</strong>
       </a>
     </div>
 
     <div class="w-full max-w-4xl mx-auto mt-10">
       <h2 class="text-2xl font-bold mb-4">Project Repository</h2>
-      <div id="github-repo" class="p-6 border rounded-lg shadow-md bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-200">
+      <div id="github-repo" class="p-6 border rounded-lg shadow-md bg-base-100 text-base-content">
         <p>Loading repository data...</p>
       </div>
 
@@ -61,7 +61,7 @@ import Cajita from "../../layouts/Cajita.astro";
             <p>${repoData.description || 'No description available.'}</p>
             <p><strong>Last updated:</strong> ${new Date(repoData.updated_at).toLocaleDateString()}</p>
             <p><strong>Stars:</strong> ${repoData.stargazers_count} ⭐</p>
-            <a href="${repoData.html_url}" target="_blank" class="text-blue-600 underline hover:text-blue-800 dark:text-blue-400">View on GitHub</a>
+            <a href="${repoData.html_url}" target="_blank" rel="noopener" class="underline">View on GitHub</a>
           `;
         }
         fetchGitHubRepo();

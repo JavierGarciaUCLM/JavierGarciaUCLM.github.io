@@ -1,7 +1,9 @@
 ---
-const { title, img, desc, url, badge, tags, target = "_self" } = Astro.props;
+const { title, img, desc, url, badge, tags, tagBase, target = "_self" } = Astro.props;
 import OptimizedImage from "./OptimizedImage.astro";
-const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
+import { slugFromTitle } from "../lib/createSlug";
+// Las etiquetas en inglés tienen sus propias páginas (/blog/en/tag): se indica con `tagBase`.
+const tag_url = tagBase ?? url.split("/").slice(0, -1).join("/") + "/tag";
 ---
 
 <!-- Toda la tarjeta es clicable gracias al ::after del enlace del título (así los tags no quedan como <a> dentro de <a>). -->
@@ -31,7 +33,7 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
           tags &&
             tags.map((tag) => (
               <a
-                href={`${tag_url}/${tag}`}
+                href={`${tag_url}/${slugFromTitle(tag)}`}
                 class="badge badge-outline relative z-10"
               >
                 {tag}

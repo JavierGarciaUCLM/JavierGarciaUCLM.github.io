@@ -4,7 +4,7 @@ slug: "digital-necromancy"
 description: "The emotional dilemma triggered by the implementation of AI in human interactions, blurring the boundaries of reality and potentially freezing emotional growth."
 pubDate: "Feb 01 2025"
 heroImage: "/Blog/FamiliarAI.png"
-tags: ["AI", "Emociones"]
+tags: ["AI", "Emotions"]
 translationUrl: "/blog/necromancia-digital"
 ---
 
@@ -30,8 +30,8 @@ progress does not inadvertently curb natural emotional development.
 <p style="text-align: justify;">
 With the intervention of AI and technology in the management of deceased individuals the new term <strong>digital necromancy</strong>
 has been defined. This term could also refer to the use of Computer-Generated Imagery (CGI), which is not directly related to AI, but 
-is becoming more connected every day. For years, this technique has been applied to deceased famous people such as <a href="https://www.youtube.com/watch?v=BxlPCLRfk8U" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"> <strong>Dalí</strong></a> or
-<a href="https://www.youtube.com/shorts/jVow2456-uQ" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"> <strong>Morgan Freeman</strong></a>, but due to the easy access to these technologies, it has taken a step further, allowing people to start using the technology itself to communicate with deceased loved ones.
+is becoming more connected every day. For years, this technique has been applied to deceased famous people such as <a href="https://www.youtube.com/watch?v=BxlPCLRfk8U" target="_blank" rel="noopener noreferrer" class="underline"> <strong>Dalí</strong></a> or
+<a href="https://www.youtube.com/shorts/jVow2456-uQ" target="_blank" rel="noopener noreferrer" class="underline"> <strong>Morgan Freeman</strong></a>, but due to the easy access to these technologies, it has taken a step further, allowing people to start using the technology itself to communicate with deceased loved ones.
 </p>
 
 <p style="text-align: justify;">
@@ -49,7 +49,7 @@ Diving deeper into the topic of AI, new ways of reviving our deceased loved ones
 
 <p style="text-align: justify;">
 In the following blog, this topic is addressed, as a user of the blog replicated his friend using some tweets, books... The user compares this new life trend to an episode of the Netflix series 'Black Mirror'. In the series, the episode titled 
-<a href="https://www.imdb.com/es-es/title/tt2290780/" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"> <strong>'Be Right Back'</strong></a> shows the life of Martha, a girl who lost her partner, Ash. Eventually, the digital copy of him becomes the new Ash.
+<a href="https://www.imdb.com/es-es/title/tt2290780/" target="_blank" rel="noopener noreferrer" class="underline"> <strong>'Be Right Back'</strong></a> shows the life of Martha, a girl who lost her partner, Ash. Eventually, the digital copy of him becomes the new Ash.
 </p>
 
 <iframe 

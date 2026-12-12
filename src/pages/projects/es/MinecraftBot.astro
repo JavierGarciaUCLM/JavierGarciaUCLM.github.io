@@ -61,8 +61,8 @@ import DiscordExample from "../../../assets/MinecraftBotImages/DiscordExample.jp
         </pre>
       </div>
       <div class="mt-4 flex space-x-6">
-        <span class="text-black-600 underline cursor-pointer hover:text-black-800 mr-6" onclick="openModal('modalDB')">Ver ejemplo de Minecraft</span>
-        <span class="text-black-600 underline cursor-pointer hover:text-black-800" onclick="openModal('modalDB2')">Ver ejemplo de base de datos</span>
+        <span class="underline cursor-pointer mr-6" onclick="openModal('modalDB')">Ver ejemplo de Minecraft</span>
+        <span class="underline cursor-pointer" onclick="openModal('modalDB2')">Ver ejemplo de base de datos</span>
       </div>
     </section>
     
@@ -93,7 +93,7 @@ import DiscordExample from "../../../assets/MinecraftBotImages/DiscordExample.jp
 [Bot de Minecraft] Creator! Welcome back genius.
         </pre>
       </div>
-      <p class="text-black-600 underline cursor-pointer hover:text-black-800 mr-6" onclick="openModal('modalJM')">Ver ejemplo de Minecraft</p>
+      <p class="underline cursor-pointer mr-6" onclick="openModal('modalJM')">Ver ejemplo de Minecraft</p>
     </section>
     <div id="modalJM" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden" onclick="closeModal('modalJM')">
       <div class="bg-base-100 rounded-lg shadow-lg p-4 relative max-w-3xl" onclick="stopPropagation()">
@@ -109,10 +109,10 @@ import DiscordExample from "../../../assets/MinecraftBotImages/DiscordExample.jp
         Anuncia los eventos clave del servidor tanto en Minecraft como en Discord, fomentando una comunidad activa y participativa.
       </p>
       <div class="mt-4">
-        <span class="text-black-600 underline cursor-pointer hover:text-black-800 mr-6" onclick="openModal('modalM')">
+        <span class="underline cursor-pointer mr-6" onclick="openModal('modalM')">
           Ver ejemplo de Minecraft
         </span>
-        <span class="text-black-600 underline cursor-pointer hover:text-black-800" onclick="openModal('modalD')">
+        <span class="underline cursor-pointer" onclick="openModal('modalD')">
           Ver ejemplo de Discord
         </span>
       </div>
@@ -146,14 +146,14 @@ import DiscordExample from "../../../assets/MinecraftBotImages/DiscordExample.jp
 
       <h2 class="text-2xl font-bold mb-4">Despliegue y escalabilidad</h2>
       <p>
-        Bot totalmente desplegado en <a href="https://Render.com" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">
+        Bot totalmente desplegado en <a href="https://Render.com" target="_blank" rel="noopener noreferrer" class="underline">
           <strong>Render.com</strong>
         </a>, con planes de implementar un servidor Linux privado en el futuro para reducir los costes de mantenimiento. Para el almacenamiento persistente de los datos de la economía, se usa un recurso gratuito de MongoDB, sistema de gestión de bases de datos NoSQL de código abierto. La flexibilidad y escalabilidad de MongoDB permite almacenar y recuperar eficientemente los datos de la economía de los usuarios en tiempo real sin incurrir en costes adicionales. Arquitectura modular y despliegue en la nube asegurando escalabilidad y resiliencia.
       </p>
     </div>
     <div class="w-full max-w-4xl mx-auto mt-10">
       <h2 class="text-2xl font-bold mb-4">Repositorio del proyecto</h2>
-      <div id="github-repo" class="p-6 border rounded-lg shadow-md bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-200">
+      <div id="github-repo" class="p-6 border rounded-lg shadow-md bg-base-100 text-base-content">
         <p>Cargando datos del repositorio...</p>
       </div>
     
@@ -167,7 +167,7 @@ import DiscordExample from "../../../assets/MinecraftBotImages/DiscordExample.jp
             <p>${repoData.description || 'No hay descripción disponible.'}</p>
             <p><strong>Última actualización:</strong> ${new Date(repoData.updated_at).toLocaleDateString()}</p>
             <p><strong>Estrellas:</strong> ${repoData.stargazers_count} ⭐</p>
-            <a href="${repoData.html_url}" target="_blank" class="text-blue-600 underline hover:text-blue-800 dark:text-blue-400">Ver en GitHub</a>
+            <a href="${repoData.html_url}" target="_blank" rel="noopener" class="underline">Ver en GitHub</a>
           `;
         }
         fetchGitHubRepo();

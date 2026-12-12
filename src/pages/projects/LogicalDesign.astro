@@ -44,14 +44,14 @@ import LanguageToggle from "../../components/LanguageToggle.astro";
           title="Logical Network Design Calculator">
         </iframe>
       </div>
-      <a href="https://javiergarciauclm.github.io/LogicalNetworkDesign/" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">
+      <a href="https://javiergarciauclm.github.io/LogicalNetworkDesign/" target="_blank" rel="noopener noreferrer" class="underline">
         <strong>Link to the website</strong>
       </a>
     </section>
 
     <div class="w-full max-w-4xl mx-auto mt-10">
         <h2 class="text-2xl font-bold mb-4">Project Repository</h2>
-        <div id="github-repo" class="p-6 border rounded-lg shadow-md bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-200">
+        <div id="github-repo" class="p-6 border rounded-lg shadow-md bg-base-100 text-base-content">
           <p>Loading repository data...</p>
         </div>
   
@@ -65,7 +65,7 @@ import LanguageToggle from "../../components/LanguageToggle.astro";
               <p>${repoData.description || 'No description available.'}</p>
               <p><strong>Last updated:</strong> ${new Date(repoData.updated_at).toLocaleDateString()}</p>
               <p><strong>Stars:</strong> ${repoData.stargazers_count} ⭐</p>
-              <a href="${repoData.html_url}" target="_blank" class="text-blue-600 underline hover:text-blue-800 dark:text-blue-400">View on GitHub</a>
+              <a href="${repoData.html_url}" target="_blank" rel="noopener" class="underline">View on GitHub</a>
             `;
           }
           fetchGitHubRepo();
@@ -102,10 +102,8 @@ import LanguageToggle from "../../components/LanguageToggle.astro";
     border: 0;
   }
 
-  @media (prefers-color-scheme: dark) {
-    .tool-container {
+  :global([data-theme="dark"]) .tool-container {
       border-color: #374151;
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
     }
-  }
 </style>

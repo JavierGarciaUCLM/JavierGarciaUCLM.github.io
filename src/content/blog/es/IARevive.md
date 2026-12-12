@@ -21,8 +21,8 @@ Si bien estos avances tecnológicos prometen ofrecer consuelo aliviando el males
 <figcaption>— David Copperfield</figcaption>
 
 <p style="text-align: justify;">
-Con la intervención de la IA y la tecnología en la gestión de personas fallecidas, se ha acuñado el nuevo término <strong>necromancia digital.</strong> Este término también podría referirse al uso de imágenes generadas por ordenador (CGI), que no está directamente relacionado con la IA pero cada día está más conectado. Durante años, esta técnica se ha aplicado a personas famosas fallecidas como <a href="https://www.youtube.com/watch?v=BxlPCLRfk8U" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"> <strong>Dalí</strong></a> o
-<a href="https://www.youtube.com/shorts/jVow2456-uQ" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"> <strong>Morgan Freeman</strong></a>, pero debido al fácil acceso a estas tecnologías, se ha dado un paso más allá, permitiendo que la gente empiece a usar la propia tecnología para comunicarse con seres queridos fallecidos.
+Con la intervención de la IA y la tecnología en la gestión de personas fallecidas, se ha acuñado el nuevo término <strong>necromancia digital.</strong> Este término también podría referirse al uso de imágenes generadas por ordenador (CGI), que no está directamente relacionado con la IA pero cada día está más conectado. Durante años, esta técnica se ha aplicado a personas famosas fallecidas como <a href="https://www.youtube.com/watch?v=BxlPCLRfk8U" target="_blank" rel="noopener noreferrer" class="underline"> <strong>Dalí</strong></a> o
+<a href="https://www.youtube.com/shorts/jVow2456-uQ" target="_blank" rel="noopener noreferrer" class="underline"> <strong>Morgan Freeman</strong></a>, pero debido al fácil acceso a estas tecnologías, se ha dado un paso más allá, permitiendo que la gente empiece a usar la propia tecnología para comunicarse con seres queridos fallecidos.
 </p>
 
 <p style="text-align: justify;">
@@ -39,7 +39,7 @@ Profundizando más en el tema de la IA, se han creado nuevas formas de revivir a
 
 <p style="text-align: justify;">
 En el siguiente blog se aborda este tema, ya que un usuario replicó a su amigo usando algunos tweets, libros... El usuario compara esta nueva tendencia vital con un episodio de la serie de Netflix Black Mirror. En la serie, el episodio titulado 
-<a href="https://www.imdb.com/es-es/title/tt2290780/" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"> <strong>'Be Right Back'</strong></a> muestra la vida de Martha, una chica que perdió a su pareja, Ash. Finalmente, la copia digital de él se convierte en el nuevo Ash.
+<a href="https://www.imdb.com/es-es/title/tt2290780/" target="_blank" rel="noopener noreferrer" class="underline"> <strong>'Be Right Back'</strong></a> muestra la vida de Martha, una chica que perdió a su pareja, Ash. Finalmente, la copia digital de él se convierte en el nuevo Ash.
 </p>
 
 <iframe 

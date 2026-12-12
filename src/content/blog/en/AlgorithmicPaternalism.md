@@ -15,7 +15,7 @@ We often assume that this delegation is done "for our own good", to save us time
 </p>
 
 <p style="text-align: justify;">
-<a href="https://prism.sustainability-directory.com/area/digital-paternalism" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"><strong>Algorithmic paternalism</strong></a> can be understood as the intervention of computational or artificial intelligence systems in human decision-making, guiding or limiting freedom of choice towards outcomes that the system, or those who design it, consider "better". The critical trait is that this guidance can operate in an opaque manner, so that the person does not always perceive how much of their decision truly comes from their deliberation and how much from the design of the environment.
+<a href="https://prism.sustainability-directory.com/area/digital-paternalism" target="_blank" rel="noopener noreferrer" class="underline"><strong>Algorithmic paternalism</strong></a> can be understood as the intervention of computational or artificial intelligence systems in human decision-making, guiding or limiting freedom of choice towards outcomes that the system, or those who design it, consider "better". The critical trait is that this guidance can operate in an opaque manner, so that the person does not always perceive how much of their decision truly comes from their deliberation and how much from the design of the environment.
 </p>
 
 <blockquote>I was surprised that algorithms were presented and marketed as an objective fact. A much more accurate description of an algorithm is that it is an opinion embedded in mathematics.</blockquote>
@@ -26,7 +26,7 @@ And if that opinion furthermore cannot be seen from the inside, then the problem
 </p>
 
 <p style="text-align: justify;">
-Currently, algorithmic paternalism is not usually considered among the most visible risks associated with computing advances. However, as <a href="https://www.immersia.eu/recursos/blog/la-caja-negra-en-la-inteligencia-artificial" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"><strong>black box</strong></a> type models become widespread and explainability decreases, it becomes more difficult to audit why the system recommends, prioritises or discards certain options. In that scenario, we cannot assume that the delegation of decisions will always operate for the benefit of the user. It can also reflect data biases, commercial incentives or design criteria that do not align with our values, tastes or preferences.
+Currently, algorithmic paternalism is not usually considered among the most visible risks associated with computing advances. However, as <a href="https://www.immersia.eu/recursos/blog/la-caja-negra-en-la-inteligencia-artificial" target="_blank" rel="noopener noreferrer" class="underline"><strong>black box</strong></a> type models become widespread and explainability decreases, it becomes more difficult to audit why the system recommends, prioritises or discards certain options. In that scenario, we cannot assume that the delegation of decisions will always operate for the benefit of the user. It can also reflect data biases, commercial incentives or design criteria that do not align with our values, tastes or preferences.
 </p>
 
 <p style="text-align: justify;">

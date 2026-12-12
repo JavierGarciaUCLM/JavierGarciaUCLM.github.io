@@ -61,8 +61,8 @@ import DiscordExample from "../../assets/MinecraftBotImages/DiscordExample.jpg";
         </pre>
       </div>
       <div class="mt-4 flex space-x-6">
-        <span class="text-black-600 underline cursor-pointer hover:text-black-800 mr-6" onclick="openModal('modalDB')">View Minecraft Example</span>
-        <span class="text-black-600 underline cursor-pointer hover:text-black-800" onclick="openModal('modalDB2')">View Database Example</span>
+        <span class="underline cursor-pointer mr-6" onclick="openModal('modalDB')">View Minecraft Example</span>
+        <span class="underline cursor-pointer" onclick="openModal('modalDB2')">View Database Example</span>
       </div>
     </section>
     
@@ -93,7 +93,7 @@ import DiscordExample from "../../assets/MinecraftBotImages/DiscordExample.jpg";
 [Bot de Minecraft] Creator! Welcome back genius.
         </pre>
       </div>
-      <p class="text-black-600 underline cursor-pointer hover:text-black-800 mr-6" onclick="openModal('modalJM')">View Minecraft Example</p>
+      <p class="underline cursor-pointer mr-6" onclick="openModal('modalJM')">View Minecraft Example</p>
     </section>
     <div id="modalJM" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden" onclick="closeModal('modalJM')">
       <div class="bg-base-100 rounded-lg shadow-lg p-4 relative max-w-3xl" onclick="stopPropagation()">
@@ -109,10 +109,10 @@ import DiscordExample from "../../assets/MinecraftBotImages/DiscordExample.jpg";
         Announces key server events on both Minecraft and Discord, fostering an active and engaged community.
       </p>
       <div class="mt-4">
-        <span class="text-black-600 underline cursor-pointer hover:text-black-800 mr-6" onclick="openModal('modalM')">
+        <span class="underline cursor-pointer mr-6" onclick="openModal('modalM')">
           View Minecraft Example
         </span>
-        <span class="text-black-600 underline cursor-pointer hover:text-black-800" onclick="openModal('modalD')">
+        <span class="underline cursor-pointer" onclick="openModal('modalD')">
           View Discord Example
         </span>
       </div>
@@ -150,7 +150,7 @@ import DiscordExample from "../../assets/MinecraftBotImages/DiscordExample.jpg";
 
       <h2 class="text-2xl font-bold mb-4">Deployment & Scalability</h2>
       <p>
-        Bot fully deployed in <a href="https://Render.com" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800">
+        Bot fully deployed in <a href="https://Render.com" target="_blank" rel="noopener noreferrer" class="underline">
           <strong>Render.com</strong>
         </a>, with plans to implement a private Linux server in the future to reduce maintenance costs. For persistent storage of economy data, a MongoDB free resource is used, 
         open-source NoSQL database management system. MongoDB's flexibility and scalability allows to efficiently store and retrieve real-time user economy 
@@ -159,7 +159,7 @@ import DiscordExample from "../../assets/MinecraftBotImages/DiscordExample.jpg";
     </div>
     <div class="w-full max-w-4xl mx-auto mt-10">
       <h2 class="text-2xl font-bold mb-4">Project Repository</h2>
-      <div id="github-repo" class="p-6 border rounded-lg shadow-md bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-200">
+      <div id="github-repo" class="p-6 border rounded-lg shadow-md bg-base-100 text-base-content">
         <p>Loading repository data...</p>
       </div>
     
@@ -173,7 +173,7 @@ import DiscordExample from "../../assets/MinecraftBotImages/DiscordExample.jpg";
             <p>${repoData.description || 'No description available.'}</p>
             <p><strong>Last updated:</strong> ${new Date(repoData.updated_at).toLocaleDateString()}</p>
             <p><strong>Stars:</strong> ${repoData.stargazers_count} ⭐</p>
-            <a href="${repoData.html_url}" target="_blank" class="text-blue-600 underline hover:text-blue-800 dark:text-blue-400">View on GitHub</a>
+            <a href="${repoData.html_url}" target="_blank" rel="noopener" class="underline">View on GitHub</a>
           `;
         }
         fetchGitHubRepo();

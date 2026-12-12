@@ -15,7 +15,7 @@ A menudo asumimos que esta delegación se hace “por nuestro bien”, para ahor
 </p>
 
 <p style="text-align: justify;">
-El <a href="https://prism.sustainability-directory.com/area/digital-paternalism" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"><strong>paternalismo algorítmico</strong></a> puede entenderse como la intervención de sistemas computacionales o de inteligencia artificial en la toma de decisiones humanas, guiando o limitando la libertad de elección hacia resultados que el sistema, o quienes lo diseñan, consideran “mejores”. El rasgo crítico es que esta orientación puede operar de forma opaca, de modo que la persona no siempre percibe cuánto de su decisión proviene realmente de su deliberación y cuánto del diseño del entorno.
+El <a href="https://prism.sustainability-directory.com/area/digital-paternalism" target="_blank" rel="noopener noreferrer" class="underline"><strong>paternalismo algorítmico</strong></a> puede entenderse como la intervención de sistemas computacionales o de inteligencia artificial en la toma de decisiones humanas, guiando o limitando la libertad de elección hacia resultados que el sistema, o quienes lo diseñan, consideran “mejores”. El rasgo crítico es que esta orientación puede operar de forma opaca, de modo que la persona no siempre percibe cuánto de su decisión proviene realmente de su deliberación y cuánto del diseño del entorno.
 </p>
 
 <blockquote>Me sorprendió que los algoritmos fueran presentados y comercializados como un hecho objetivo. Una descripción mucho más precisa de un algoritmo es que es una opinión incrustada en matemáticas.</blockquote>
@@ -26,7 +26,7 @@ Y si esa opinión además no podemos verla por dentro, entonces el problema ya n
 </p>
 
 <p style="text-align: justify;">
-Actualmente, el paternalismo algorítmico no suele considerarse entre los riesgos más visibles asociados a los avances informáticos. Sin embargo, a medida que se generalizan modelos de tipo <a href="https://www.immersia.eu/recursos/blog/la-caja-negra-en-la-inteligencia-artificial" target="_blank" rel="noopener noreferrer" class="text-black-600 underline hover:text-black-800"><strong>caja negra (black box)</strong></a> y disminuye la explicabilidad, se vuelve más difícil auditar por qué el sistema recomienda, prioriza o descarta ciertas opciones. En ese escenario, no podemos asumir que la delegación de decisiones vaya a operar siempre en beneficio del usuario. También puede reflejar sesgos del dato, incentivos comerciales o criterios de diseño que no coinciden con nuestros valores, gustos o preferencias.
+Actualmente, el paternalismo algorítmico no suele considerarse entre los riesgos más visibles asociados a los avances informáticos. Sin embargo, a medida que se generalizan modelos de tipo <a href="https://www.immersia.eu/recursos/blog/la-caja-negra-en-la-inteligencia-artificial" target="_blank" rel="noopener noreferrer" class="underline"><strong>caja negra (black box)</strong></a> y disminuye la explicabilidad, se vuelve más difícil auditar por qué el sistema recomienda, prioriza o descarta ciertas opciones. En ese escenario, no podemos asumir que la delegación de decisiones vaya a operar siempre en beneficio del usuario. También puede reflejar sesgos del dato, incentivos comerciales o criterios de diseño que no coinciden con nuestros valores, gustos o preferencias.
 </p>
 
 <p style="text-align: justify;">
@@ -34,7 +34,7 @@ La justificación que se nos ha entregado ante la necesidad de este fenómeno se
 </p>
 
 <figure style="text-align: center;">
-  <img src="/Blog/PredictablyIrrational.jpg" alt="Predictably Irrational: The Hidden Forces that Shape Our Decisions " title="Predictably Irrational: The Hidden Forces that Shape Our Decisions " style="max-width: 30%; height: auto; margin: 0 auto; display: block;">
+  <img src="/Blog/PredictablyIrrational.jpg" alt="Predictably Irrational: The Hidden Forces that Shape Our Decisions" title="Predictably Irrational: The Hidden Forces that Shape Our Decisions" style="max-width: 30%; height: auto; margin: 0 auto; display: block;">
   <figcaption>Figura 1: <em>Predictably Irrational </em> (Dan Ariely, 2008), libro de demostración de la irracionalidad humana.</figcaption>
 </figure>
 
