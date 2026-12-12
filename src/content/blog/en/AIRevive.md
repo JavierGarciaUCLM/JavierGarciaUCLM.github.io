@@ -54,8 +54,7 @@ In the following blog, this topic is addressed, as a user of the blog replicated
 
 <iframe 
   src="https://www.meneame.net/m/tecnolog%C3%ADa/amigo-murio-hicieron-ia-alimentada-tuits-posts-libros-llore" target="_blank" rel="noopener noreferrer" 
-  title="Post de Menéame"
-  alt="Post from Meneame web page, where a debate is created related to digital necromancy"
+  title="Menéame post with a debate about digital necromancy"
   width="100%" 
   height="300" 
   frameborder="0" 

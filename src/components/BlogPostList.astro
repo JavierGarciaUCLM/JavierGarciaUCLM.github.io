@@ -1,0 +1,90 @@
+---
+// Lista de posts con su paginación. La comparten el blog y las páginas de etiquetas, en español e inglés.
+import HorizontalCard from "./HorizontalCard.astro";
+import createSlug from "../lib/createSlug";
+
+const { page, lang = "es" } = Astro.props;
+
+const text =
+  lang === "en"
+    ? {
+        emptyTitle: "Sorry!",
+        emptyBody: "There are no blog posts to show at the moment. Check back later!",
+        prev: "Recent posts",
+        next: "Older posts",
+      }
+    : {
+        emptyTitle: "¡Vaya!",
+        emptyBody: "No hay posts por el momento. ¡Vuelve pronto!",
+        prev: "Posts recientes",
+        next: "Posts anteriores",
+      };
+// Las etiquetas en inglés tienen sus propias páginas.
+const tagBase = lang === "en" ? "/blog/en/tag" : "/blog/tag";
+---
+
+{
+  page.data.length === 0 ? (
+    <div class="bg-base-200 border-l-4 border-secondary w-full p-4 min-w-full">
+      <p class="font-bold">{text.emptyTitle}</p>
+      <p>{text.emptyBody}</p>
+    </div>
+  ) : (
+    <div>
+      {page.data.map((post) => (
+        <>
+          <HorizontalCard
+            title={post.data.title}
+            img={post.data.heroImage}
+            desc={post.data.description}
+            url={"/blog/" + createSlug(post.data.title, post.id, post.data.slug)}
+            target="_self"
+            badge={post.data.badge}
+            tags={post.data.tags}
+            tagBase={tagBase}
+          />
+          <div class="divider my-0" />
+        </>
+      ))}
+    </div>
+  )
+}
+
+<div class="flex justify-between">
+  {
+    page.url.prev ? (
+      <a href={page.url.prev} class="btn btn-ghost my-10 mx-5">
+        <svg
+          class="h-6 w-6 fill-current md:h-8 md:w-8"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+        >
+          <path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z" />
+        </svg>
+        {text.prev}
+      </a>
+    ) : (
+      <div />
+    )
+  }
+  {
+    page.url.next ? (
+      <a href={page.url.next} class="btn btn-ghost my-10 mx-5">
+        {text.next}
+        <svg
+          class="h-6 w-6 fill-current md:h-8 md:w-8"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+        >
+          <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
+        </svg>
+      </a>
+    ) : (
+      <div />
+    )
+  }
+</div>

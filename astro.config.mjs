@@ -2,6 +2,18 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwind from "@astrojs/tailwind";
+import { readFileSync } from 'node:fs';
+
+// Páginas que solo redirigen a otra (URLs antiguas de posts y etiquetas). El sitemap se genera
+// con el sitio ya escrito en dist/, así que basta con mirar el HTML de cada página.
+function isRedirectPage(pageUrl) {
+  try {
+    const file = new URL(`./dist${decodeURIComponent(new URL(pageUrl).pathname)}index.html`, import.meta.url);
+    return readFileSync(file, 'utf8').includes('http-equiv="refresh"');
+  } catch {
+    return false;
+  }
+}
 
 
 export default defineConfig({
@@ -16,9 +28,8 @@ export default defineConfig({
     mdx(),
     sitemap({
       // Notes y Store siguen publicados, pero solo se llega escribiendo la URL.
-      // Tampoco las URLs antiguas de etiquetas ("/blog/tag/IA/"), que solo redirigen a las nuevas en minúsculas.
-      filter: (page) => !page.includes('/store/') && !page.includes('/notes/')
-        && (!page.includes('/tag/') || /\/tag\/[a-z0-9-]+\/(\d+\/)?$/.test(page)),
+      // Tampoco las URLs antiguas que solo redirigen a la nueva.
+      filter: (page) => !page.includes('/store/') && !page.includes('/notes/') && !isRedirectPage(page),
       serialize(item) {
         if (item.url.includes('/blog/') && !item.url.includes('/tag/')) {
           return { ...item, changefreq: 'monthly', priority: 0.8 };
